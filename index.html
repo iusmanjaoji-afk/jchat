@@ -389,6 +389,136 @@ function sharePost() {
   }
 }
 </script>
+<style>
+.auth-box {
+    background: #1b1c22;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+}
 
+.auth-box input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: #292a31;
+    color: white;
+}
+
+.auth-box button {
+    padding: 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #7775ff;
+    color: white;
+}
+
+#authMessage {
+    margin-top: 12px;
+    color: #aaa;
+}
+</style>
+
+<section class="auth-box">
+    <h2>Welcome to JChat</h2>
+    <p>Create an account or log in.</p>
+
+    <input id="authName" placeholder="Full name">
+    <input id="authUsername" placeholder="Username">
+    <input id="authEmail" type="email" placeholder="Email">
+
+    <input id="authPassword" type="password"
+           placeholder="Password">
+
+    <button onclick="registerUser()">Sign Up</button>
+    <button onclick="loginUser()">Login</button>
+    <button onclick="logoutUser()">Logout</button>
+
+    <p id="authMessage"></p>
+</section>
+
+<script>
+async function registerUser() {
+    const name = document.getElementById("authName").value.trim();
+    const username = document.getElementById("authUsername").value.trim();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+
+    const message = document.getElementById("authMessage");
+
+    if (!name || !username || !email || !password) {
+        message.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent = "Password must be at least 8 characters.";
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                full_name: name,
+                username: username
+            }
+        }
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent =
+        "Account created! Check your email if confirmation is required.";
+}
+
+async function loginUser() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    const user = data.user;
+
+    const { error: profileError } = await supabaseClient
+        .from("profiles")
+        .upsert({
+            id: user.id,
+            username: user.user_metadata.username || user.email.split("@")[0],
+            full_name: user.user_metadata.full_name || ""
+        }, { onConflict: "id" });
+
+    if (profileError) {
+        message.textContent = "Logged in, but profile setup failed: " + profileError.message;
+        return;
+    }
+
+    message.textContent = "Welcome back to JChat!";
+}
+
+async function logoutUser() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    document.getElementById("authMessage").textContent =
+        error ? error.message : "You have logged out.";
+}
+</script>
 </body>
   </html>
