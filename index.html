@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JChat - Connect with Friends</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101114;
+  color: white;
+  padding-bottom: 80px;
+}
+
+header {
+  background: #18191e;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #7c83ff;
+}
+
+header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+}
+
+.stories {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  overflow-x: auto;
+}
+
+.story {
+  min-width: 65px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.story img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid #7775ff;
+  padding: 3px;
+  margin-bottom: 6px;
+}
+
+.create-post {
+  background: #1b1c22;
+  padding: 16px;
+  margin: 10px;
+  border-radius: 15px;
+}
+
+.post-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.post-input img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.post-input input {
+  flex: 1;
+  background: #292a31;
+  border: none;
+  border-radius: 25px;
+  padding: 13px;
+  color: white;
+  outline: none;
+}
+
+.create-post button {
+  background: #7775ff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  margin-top: 12px;
+  float: right;
+}
+
+.post {
+  background: #1b1c22;
+  margin: 14px 10px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+}
+
+.post-header img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.post-header small {
+  display: block;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.post-text {
+  padding: 0 15px 15px;
+  line-height: 1.5;
+}
+
+.post-image {
+  width: 100%;
+  display: block;
+  max-height: 350px;
+  object-fit: cover;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 14px;
+  border-top: 1px solid #303139;
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.post-actions button:hover {
+  color: #7775ff;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #18191e;
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 5px;
+  border-top: 1px solid #303139;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 13px;
+}
+
+nav button.active {
+  color: #7775ff;
+}
+
+nav span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JChat</div>
+  <button onclick="alert('Search is coming soon!')">🔍</button>
+</header>
+
+<section class="stories">
+  <div class="story">
+    <img src="https://i.pravatar.cc/100?img=12">
+    <p>Your Story</p>
+  </div>
+
+  <div class="story">
+    <img src="https://i.pravatar.cc/100?img=5">
+    <p>Ahmed</p>
+  </div>
+
+  <div class="story">
+    <img src="https://i.pravatar.cc/100?img=8">
+    <p>Maryam</p>
+  </div>
+
+  <div class="story">
+    <img src="https://i.pravatar.cc/100?img=15">
+    <p>Daniel</p>
+  </div>
+
+  <div class="story">
+    <img src="https://i.pravatar.cc/100?img=20">
+    <p>Fatima</p>
+  </div>
+</section>
+
+<section class="create-post">
+  <div class="post-input">
+    <img src="https://i.pravatar.cc/100?img=12">
+    <input id="postInput" type="text"
+      placeholder="What's happening?">
+  </div>
+
+  <button onclick="createPost()">Post</button>
+  <div style="clear:both"></div>
+</section>
+
+<main id="feed">
+
+  <article class="post">
+    <div class="post-header">
+      <img src="https://i.pravatar.cc/100?img=5">
+      <div>
+        <strong>Ahmed Bello</strong>
+        <small>2 hours ago</small>
+      </div>
+    </div>
+
+    <p class="post-text">
+      Welcome to JChat! 🎉
+      A new place to connect, share moments,
+      and chat with your friends.
+    </p>
+
+    <img class="post-image"
+      src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800">
+
+    <div class="post-actions">
+      <button onclick="likePost(this)">♡ Like</button>
+      <button onclick="commentPost()">💬 Comment</button>
+      <button onclick="sharePost()">↗ Share</button>
+    </div>
+  </article>
+
+  <article class="post">
+    <div class="post-header">
+      <img src="https://i.pravatar.cc/100?img=8">
+      <div>
+        <strong>Maryam Yusuf</strong>
+        <small>5 hours ago</small>
+      </div>
+    </div>
+
+    <p class="post-text">
+      Every new day is another opportunity
+      to make something amazing. ✨
+    </p>
+
+    <div class="post-actions">
+      <button onclick="likePost(this)">♡ Like</button>
+      <button onclick="commentPost()">💬 Comment</button>
+      <button onclick="sharePost()">↗ Share</button>
+    </div>
+  </article>
+
+</main>
+
+<nav>
+  <button class="active">
+    <span>⌂</span>Home
+  </button>
+
+  <button onclick="alert('Messages coming soon!')">
+    <span>✉</span>Chats
+  </button>
+
+  <button onclick="alert('Explore coming soon!')">
+    <span>⌕</span>Explore
+  </button>
+
+  <button onclick="alert('Profile coming soon!')">
+    <span>☻</span>Profile
+  </button>
+</nav>
+
+<script>
+function createPost() {
+  const input = document.getElementById("postInput");
+  const text = input.value.trim();
+
+  if (!text) {
+    alert("Write something first!");
+    return;
+  }
+
+  const post = document.createElement("article");
+  post.className = "post";
+
+  post.innerHTML = `
+    <div class="post-header">
+      <img src="https://i.pravatar.cc/100?img=12">
+      <div>
+        <strong>You</strong>
+        <small>Just now</small>
+      </div>
+    </div>
+
+    <p class="post-text"></p>
+
+    <div class="post-actions">
+      <button onclick="likePost(this)">♡ Like</button>
+      <button onclick="commentPost()">💬 Comment</button>
+      <button onclick="sharePost()">↗ Share</button>
+    </div>
+  `;
+
+  post.querySelector(".post-text").textContent = text;
+
+  document.getElementById("feed").prepend(post);
+  input.value = "";
+}
+
+function likePost(button) {
+  if (button.dataset.liked === "true") {
+    button.innerHTML = "♡ Like";
+    button.dataset.liked = "false";
+  } else {
+    button.innerHTML = "♥ Liked";
+    button.dataset.liked = "true";
+  }
+}
+
+function commentPost() {
+  const comment = prompt("Write your comment:");
+
+  if (comment && comment.trim()) {
+    alert("Comment added: " + comment);
+  }
+}
+
+function sharePost() {
+  if (navigator.share) {
+    navigator.share({
+      title: "JChat",
+      text: "Check out this post on JChat!"
+    });
+  } else {
+    alert("JChat post sharing is coming soon!");
+  }
+}
+</script>
+
+</body>
+  </html>
