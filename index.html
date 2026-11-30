@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+      <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -869,7 +869,7 @@
       display: block;
       max-width: 220px;
       height: 34px;
-      margin-top: 6px;
+      margin-top: 2px;
     }
 
     .msg-bubble small {
@@ -1202,7 +1202,7 @@
         <div class="chat-input-bar">
           <button id="voiceRecordBtn" class="voice-btn" type="button" title="Record Voice Note">🎤</button>
           <input id="audioFileFallbackInput" type="file" accept="audio/*" style="display:none;">
-          <input id="chatMessageInput" type="text" placeholder="Write a message...">
+          <input id="chatMessageInput" type="text" placeholder="Write a text message...">
           <button id="sendChatMsgBtn" class="send-btn" type="button">Send</button>
         </div>
       </div>
@@ -1287,6 +1287,7 @@
     let messageSubscription = null;
     let groupMessageSubscription = null;
     let authMode = "login";
+    const renderedMessageIds = new Set();
 
     let mediaRecorder = null;
     let audioChunks = [];
@@ -1416,9 +1417,9 @@
     document.getElementById("postImageInput").addEventListener("change", showSelectedFileName);
     document.getElementById("postBtn").addEventListener("click", createPost);
     document.getElementById("backFromChatBtn").addEventListener("click", closeChatRoom);
-    document.getElementById("sendChatMsgBtn").addEventListener("click", sendDirectMessage);
+    document.getElementById("sendChatMsgBtn").addEventListener("click", () => sendDirectMessage(null));
     document.getElementById("chatMessageInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendDirectMessage();
+      if (e.key === "Enter") sendDirectMessage(null);
     });
     document.getElementById("exploreSearchInput").addEventListener("input", filterExploreUsers);
     document.getElementById("chatSearchInput").addEventListener("input", filterChatsList);
@@ -2241,6 +2242,7 @@
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChatPartner.id}),and(sender_id.eq.${activeChatPartner.id},receiver_id.eq.${currentUser.id})`)
         .order("created_at", { ascending: true });
 
+      renderedMessageIds.clear();
       const box = document.getElementById("chatMessages");
       box.innerHTML = "";
 
@@ -2262,6 +2264,7 @@
         .eq("group_id", activeGroup.id)
         .order("created_at", { ascending: true });
 
+      renderedMessageIds.clear();
       const box = document.getElementById("chatMessages");
       box.innerHTML = "";
 
@@ -2278,6 +2281,9 @@
     }
 
     function appendMessageBubble(msg, senderLabel = null) {
+      if (msg && msg.id && renderedMessageIds.has(msg.id)) return;
+      if (msg && msg.id) renderedMessageIds.add(msg.id);
+
       const box = document.getElementById("chatMessages");
       const emptyNote = box.querySelector(".empty-message");
       if (emptyNote) emptyNote.remove();
@@ -2297,15 +2303,15 @@
         bubble.appendChild(labelEl);
       }
 
-      if (msg.content) {
-        bubble.appendChild(document.createTextNode(msg.content));
-      }
-
+      // Voice note = audio only; Text message = text only
       if (msg.audio_url) {
         const audio = document.createElement("audio");
         audio.controls = true;
+        audio.preload = "metadata";
         audio.src = msg.audio_url;
         bubble.appendChild(audio);
+      } else if (msg.content) {
+        bubble.appendChild(document.createTextNode(msg.content));
       }
 
       const timeEl = document.createElement("small");
@@ -2318,11 +2324,59 @@
 
     async function sendDirectMessage(audioUrl = null) {
       if (!activeChatPartner && !activeGroup) return;
+
+      // Voice-only message path: never attach typed text from the text input
+      if (audioUrl) {
+        if (activeGroup) {
+          const { data, error } = await supabaseClient
+            .from("group_messages")
+            .insert({
+              group_id: activeGroup.id,
+              sender_id: currentUser.id,
+              content: null,
+              audio_url: audioUrl
+            })
+            .select()
+            .single();
+
+          if (error) {
+            alert("Voice note failed: " + error.message);
+            return;
+          }
+          if (data) appendMessageBubble(data);
+          return;
+        }
+
+        const { data, error } = await supabaseClient
+          .from("messages")
+          .insert({
+            sender_id: currentUser.id,
+            receiver_id: activeChatPartner.id,
+            content: "🎤 Voice note",
+            audio_url: audioUrl
+          })
+          .select()
+          .single();
+
+        if (error) {
+          alert("Voice note failed: " + error.message);
+          return;
+        }
+
+        if (data) {
+          allMessagesCache.unshift(data);
+          appendMessageBubble(data);
+          renderChatsTabLists();
+        }
+        return;
+      }
+
+      // Text-only message path
       const input = document.getElementById("chatMessageInput");
       const content = input.value.trim();
-      if (!content && !audioUrl) return;
+      if (!content) return;
 
-      if (!audioUrl) input.value = "";
+      input.value = "";
 
       if (activeGroup) {
         const { data, error } = await supabaseClient
@@ -2330,8 +2384,8 @@
           .insert({
             group_id: activeGroup.id,
             sender_id: currentUser.id,
-            content: content || null,
-            audio_url: audioUrl
+            content: content,
+            audio_url: null
           })
           .select()
           .single();
@@ -2349,8 +2403,8 @@
         .insert({
           sender_id: currentUser.id,
           receiver_id: activeChatPartner.id,
-          content: content || null,
-          audio_url: audioUrl
+          content: content,
+          audio_url: null
         })
         .select()
         .single();
@@ -2367,6 +2421,24 @@
       }
     }
 
+    function pickSupportedAudioMime() {
+      if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) {
+        return { mimeType: "", ext: "webm" };
+      }
+      const candidates = [
+        { mimeType: "audio/mp4", ext: "m4a" },
+        { mimeType: "audio/webm;codecs=opus", ext: "webm" },
+        { mimeType: "audio/webm", ext: "webm" },
+        { mimeType: "audio/ogg;codecs=opus", ext: "ogg" }
+      ];
+      for (const item of candidates) {
+        if (MediaRecorder.isTypeSupported(item.mimeType)) {
+          return item;
+        }
+      }
+      return { mimeType: "", ext: "webm" };
+    }
+
     // VOICE NOTES
     async function handleVoiceButtonClick() {
       if (mediaRecorder && mediaRecorder.state === "recording") {
@@ -2381,8 +2453,13 @@
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chosen = pickSupportedAudioMime();
         audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder = chosen.mimeType
+          ? new MediaRecorder(stream, { mimeType: chosen.mimeType })
+          : new MediaRecorder(stream);
+        mediaRecorder._chosenExt = chosen.ext;
+        mediaRecorder._chosenMime = chosen.mimeType || mediaRecorder.mimeType || "audio/webm";
 
         mediaRecorder.ondataavailable = e => {
           if (e.data && e.data.size > 0) audioChunks.push(e.data);
@@ -2390,11 +2467,11 @@
 
         mediaRecorder.onstop = async () => {
           stream.getTracks().forEach(t => t.stop());
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-          await uploadVoiceBlob(blob, "webm");
+          const blob = new Blob(audioChunks, { type: mediaRecorder._chosenMime });
+          await uploadVoiceBlob(blob, mediaRecorder._chosenExt || "webm");
         };
 
-        mediaRecorder.start();
+        mediaRecorder.start(250);
         voiceSeconds = 0;
         document.getElementById("voiceRecordBtn").classList.add("recording");
         document.getElementById("voiceRecordingBar").style.display = "flex";
@@ -2436,7 +2513,9 @@
       const fileName = `voice-${currentUser.id}-${Date.now()}.${ext}`;
       const { error: uploadError } = await supabaseClient.storage
         .from("voice-notes")
-        .upload(fileName, blob);
+        .upload(fileName, blob, {
+          contentType: blob.type || "audio/webm"
+        });
 
       if (uploadError) {
         alert("Voice note upload failed: " + uploadError.message);
@@ -2472,8 +2551,7 @@
               (msg.sender_id === activeChatPartner.id && msg.receiver_id === currentUser.id));
 
           if (isCurrentChat) {
-            const box = document.getElementById("chatMessages");
-            if (box && box.children.length === 0) appendMessageBubble(msg);
+            appendMessageBubble(msg);
           } else if (msg.receiver_id === currentUser.id) {
             unreadCounts[msg.sender_id] = (unreadCounts[msg.sender_id] || 0) + 1;
             updateChatsNavBadge();
@@ -2489,15 +2567,16 @@
         .channel("public:group_messages")
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "group_messages" }, payload => {
           const msg = payload.new;
-          if (msg.sender_id === currentUser.id) return;
-
           const group = groupsCache.find(g => g.id === msg.group_id);
           if (!group) return;
 
           if (activeGroup && activeGroup.id === msg.group_id) {
             const sender = allUsersCache.find(u => u.id === msg.sender_id);
-            appendMessageBubble(msg, sender?.full_name || sender?.username || "Member");
-          } else {
+            const label = msg.sender_id !== currentUser.id
+              ? (sender?.full_name || sender?.username || "Member")
+              : null;
+            appendMessageBubble(msg, label);
+          } else if (msg.sender_id !== currentUser.id) {
             addNotification(`New message in group "${group.name}"`);
           }
         })
