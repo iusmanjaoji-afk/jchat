@@ -1,4 +1,4 @@
-   <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -45,8 +45,19 @@
 
     .header-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
+    }
+
+    .download-app-btn {
+      background: #292a31;
+      color: #7c83ff;
+      padding: 8px 13px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
     }
 
     #logoutHeaderBtn {
@@ -180,6 +191,19 @@
 
     #authMessage.success {
       color: #5eead4;
+    }
+
+    .auth-download-btn {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      padding: 11px;
+      background: #292a31;
+      color: #7c83ff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
     }
 
     .hidden {
@@ -701,6 +725,7 @@
   <header>
     <div class="logo">JChat</div>
     <div class="header-actions">
+      <a class="download-app-btn" href="./downloads/jchat.apk" download="JChat.apk">⬇ App</a>
       <button id="logoutHeaderBtn" onclick="logoutUser()">Logout</button>
     </div>
   </header>
@@ -750,6 +775,7 @@
     </div>
 
     <p id="authMessage"></p>
+    <a class="auth-download-btn" href="./downloads/jchat.apk" download="JChat.apk">⬇ Download Updated App (.APK)</a>
   </section>
 
   <!-- MAIN APP CONTENT -->
@@ -1257,381 +1283,3 @@
         .eq("user_id", currentUser.id);
 
       if (error) {
-        alert("Failed to delete post: " + error.message);
-        return;
-      }
-
-      loadPosts();
-      if (document.getElementById("profileTab").classList.contains("active")) {
-        loadPosts(currentUser.id, "myPostsFeed");
-      }
-    }
-
-    async function loadPosts(filterUserId = null, targetElementId = "feed") {
-      const feed = document.getElementById(targetElementId);
-
-      let query = supabaseClient
-        .from("posts")
-        .select(`
-          id,
-          content,
-          image_url,
-          created_at,
-          user_id,
-          profiles ( full_name, username, avatar_url ),
-          likes ( user_id ),
-          comments ( id, content, created_at, profiles ( full_name, username ) )
-        `)
-        .order("created_at", { ascending: false });
-
-      if (filterUserId) {
-        query = query.eq("user_id", filterUserId);
-      }
-
-      const { data: posts, error } = await query;
-
-      if (error) {
-        feed.innerHTML = `<p class="empty-message">Error loading posts: ${error.message}</p>`;
-        return;
-      }
-
-      if (!posts || posts.length === 0) {
-        feed.innerHTML = `<p class="empty-message">No posts yet.</p>`;
-        return;
-      }
-
-      feed.innerHTML = "";
-      posts.forEach(post => {
-        const authorName = post.profiles?.full_name || post.profiles?.username || "JChat User";
-        const avatarSrc = getAvatarUrl(post.user_id, post.profiles?.avatar_url);
-        const timeString = new Date(post.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const likesList = post.likes || [];
-        const commentsList = post.comments || [];
-        const isLikedByMe = likesList.some(l => l.user_id === currentUser.id);
-        const isOwner = post.user_id === currentUser.id;
-
-        const article = document.createElement("article");
-        article.className = "post";
-
-        article.innerHTML = `
-          <div class="post-header">
-            <div class="post-header-left">
-              <img src="${avatarSrc}" alt="Avatar">
-              <div>
-                <strong class="author-name"></strong>
-                <small>${timeString}</small>
-              </div>
-            </div>
-            ${isOwner ? `<button class="delete-post-btn" onclick="deletePost('${post.id}')">🗑 Delete</button>` : ""}
-          </div>
-          ${post.content ? `<p class="post-text"></p>` : ""}
-          ${post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post photo">` : ""}
-          <div class="post-actions">
-            <button class="${isLikedByMe ? 'liked' : ''}" onclick="toggleLike('${post.id}', ${isLikedByMe})">
-              ${isLikedByMe ? '♥' : '♡'} ${likesList.length} Like${likesList.length === 1 ? '' : 's'}
-            </button>
-            <button onclick="toggleCommentsBox('${post.id}')">
-              💬 ${commentsList.length} Comment${commentsList.length === 1 ? '' : 's'}
-            </button>
-            <button onclick="sharePost()">↗ Share</button>
-          </div>
-          <div id="comments-${post.id}" class="comments-box">
-            <div id="comments-list-${post.id}"></div>
-            <div class="comment-form">
-              <input id="comment-input-${post.id}" type="text" placeholder="Write a comment...">
-              <button onclick="addComment('${post.id}')">Send</button>
-            </div>
-          </div>
-        `;
-
-        article.querySelector(".author-name").textContent = authorName;
-        if (post.content) {
-          article.querySelector(".post-text").textContent = post.content;
-        }
-
-        const commentsContainer = article.querySelector(`#comments-list-${post.id}`);
-        commentsList.forEach(c => {
-          const cDiv = document.createElement("div");
-          cDiv.className = "comment-item";
-          const cAuthor = document.createElement("strong");
-          cAuthor.textContent = c.profiles?.full_name || c.profiles?.username || "User";
-          const cText = document.createTextNode(c.content);
-          cDiv.appendChild(cAuthor);
-          cDiv.appendChild(cText);
-          commentsContainer.appendChild(cDiv);
-        });
-
-        feed.appendChild(article);
-      });
-    }
-
-    async function toggleLike(postId, currentlyLiked) {
-      if (currentlyLiked) {
-        await supabaseClient
-          .from("likes")
-          .delete()
-          .eq("post_id", postId)
-          .eq("user_id", currentUser.id);
-      } else {
-        await supabaseClient
-          .from("likes")
-          .insert({ post_id: postId, user_id: currentUser.id });
-      }
-      loadPosts();
-    }
-
-    function toggleCommentsBox(postId) {
-      const box = document.getElementById(`comments-${postId}`);
-      box.style.display = box.style.display === "block" ? "none" : "block";
-    }
-
-    async function addComment(postId) {
-      const input = document.getElementById(`comment-input-${postId}`);
-      const content = input.value.trim();
-      if (!content) return;
-
-      const { error } = await supabaseClient
-        .from("comments")
-        .insert({
-          post_id: postId,
-          user_id: currentUser.id,
-          content: content
-        });
-
-      if (error) {
-        alert("Failed to comment: " + error.message);
-        return;
-      }
-
-      loadPosts();
-    }
-
-    function sharePost() {
-      if (navigator.share) {
-        navigator.share({ title: "JChat", text: "Check out this post on JChat!" });
-      } else {
-        alert("Link copied to clipboard!");
-      }
-    }
-
-    // 7. PROFILE TAB & CUSTOM AVATAR UPLOAD
-    async function loadProfileTab() {
-      await ensureProfileExists();
-      syncAvatarsAcrossUI();
-      document.getElementById("profileDisplayName").textContent = currentProfile.full_name || "JChat User";
-      document.getElementById("profileDisplayUsername").textContent = "@" + (currentProfile.username || "user");
-      document.getElementById("editFullName").value = currentProfile.full_name || "";
-      document.getElementById("editBio").value = currentProfile.bio || "";
-
-      loadPosts(currentUser.id, "myPostsFeed");
-    }
-
-    async function uploadProfileAvatar() {
-      const fileInput = document.getElementById("avatarFileInput");
-      const file = fileInput.files[0];
-      if (!file || !currentUser) return;
-
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
-
-      const { error: uploadError } = await supabaseClient.storage
-        .from("avatars")
-        .upload(fileName, file);
-
-      if (uploadError) {
-        alert("Avatar upload failed: " + uploadError.message);
-        fileInput.value = "";
-        return;
-      }
-
-      const { data: urlData } = supabaseClient.storage
-        .from("avatars")
-        .getPublicUrl(fileName);
-
-      const { error: updateError } = await supabaseClient
-        .from("profiles")
-        .update({ avatar_url: urlData.publicUrl })
-        .eq("id", currentUser.id);
-
-      fileInput.value = "";
-
-      if (updateError) {
-        alert("Could not save avatar: " + updateError.message);
-        return;
-      }
-
-      currentProfile.avatar_url = urlData.publicUrl;
-      syncAvatarsAcrossUI();
-      loadPosts();
-      loadPosts(currentUser.id, "myPostsFeed");
-      alert("Profile photo updated!");
-    }
-
-    async function updateProfile() {
-      const newName = document.getElementById("editFullName").value.trim();
-      const newBio = document.getElementById("editBio").value.trim();
-      const btn = document.getElementById("saveProfileBtn");
-
-      if (!newName) {
-        alert("Name cannot be empty.");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-
-      const { error } = await supabaseClient
-        .from("profiles")
-        .update({ full_name: newName, bio: newBio })
-        .eq("id", currentUser.id);
-
-      btn.disabled = false;
-      btn.textContent = "Save Profile";
-
-      if (error) {
-        alert("Update failed: " + error.message);
-        return;
-      }
-
-      alert("Profile updated!");
-      loadProfileTab();
-    }
-
-    // 8. EXPLORE & DIRECT MESSAGES (CHATS)
-    async function loadAllUsers() {
-      const { data: users } = await supabaseClient
-        .from("profiles")
-        .select("*")
-        .neq("id", currentUser.id);
-
-      allUsersCache = users || [];
-      renderUsersList(allUsersCache, "chatUsersList");
-      renderUsersList(allUsersCache, "exploreUsersList");
-    }
-
-    function filterExploreUsers() {
-      const term = document.getElementById("exploreSearchInput").value.toLowerCase();
-      const filtered = allUsersCache.filter(u =>
-        (u.full_name || "").toLowerCase().includes(term) ||
-        (u.username || "").toLowerCase().includes(term)
-      );
-      renderUsersList(filtered, "exploreUsersList");
-    }
-
-    function renderUsersList(users, containerId) {
-      const container = document.getElementById(containerId);
-      if (!users || users.length === 0) {
-        container.innerHTML = `<p class="empty-message">No other users found yet.</p>`;
-        return;
-      }
-
-      container.innerHTML = "";
-      users.forEach(user => {
-        const div = document.createElement("div");
-        div.className = "user-list-item";
-        div.innerHTML = `
-          <div class="user-info">
-            <img src="${getAvatarUrl(user.id, user.avatar_url)}" alt="User">
-            <div>
-              <strong class="u-name"></strong>
-              <small style="display:block; color:#aaa;" class="u-handle"></small>
-            </div>
-          </div>
-          <button class="chat-btn">Message</button>
-        `;
-        div.querySelector(".u-name").textContent = user.full_name || "JChat User";
-        div.querySelector(".u-handle").textContent = "@" + (user.username || "user");
-        div.querySelector(".chat-btn").onclick = () => {
-          switchTab("chats");
-          openChatRoom(user);
-        };
-        container.appendChild(div);
-      });
-    }
-
-    async function openChatRoom(partner) {
-      activeChatPartner = partner;
-      document.getElementById("userListSection").style.display = "none";
-      document.getElementById("chatRoom").style.display = "block";
-      document.getElementById("chatPartnerName").textContent = partner.full_name || partner.username;
-
-      await loadConversation();
-    }
-
-    function closeChatRoom() {
-      activeChatPartner = null;
-      document.getElementById("chatRoom").style.display = "none";
-      document.getElementById("userListSection").style.display = "block";
-    }
-
-    async function loadConversation() {
-      if (!activeChatPartner) return;
-
-      const { data: messages } = await supabaseClient
-        .from("messages")
-        .select("*")
-        .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChatPartner.id}),and(sender_id.eq.${activeChatPartner.id},receiver_id.eq.${currentUser.id})`)
-        .order("created_at", { ascending: true });
-
-      const box = document.getElementById("chatMessages");
-      box.innerHTML = "";
-
-      (messages || []).forEach(msg => {
-        appendMessageBubble(msg);
-      });
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function appendMessageBubble(msg) {
-      const box = document.getElementById("chatMessages");
-      const bubble = document.createElement("div");
-      const isMine = msg.sender_id === currentUser.id;
-      bubble.className = `msg-bubble ${isMine ? "msg-sent" : "msg-received"}`;
-      bubble.textContent = msg.content;
-      box.appendChild(bubble);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    async function sendDirectMessage() {
-      if (!activeChatPartner) return;
-      const input = document.getElementById("chatMessageInput");
-      const content = input.value.trim();
-      if (!content) return;
-
-      input.value = "";
-
-      const { error } = await supabaseClient
-        .from("messages")
-        .insert({
-          sender_id: currentUser.id,
-          receiver_id: activeChatPartner.id,
-          content: content
-        });
-
-      if (error) {
-        alert("Message failed: " + error.message);
-      }
-    }
-
-    function subscribeToMessages() {
-      if (messageSubscription) supabaseClient.removeChannel(messageSubscription);
-
-      messageSubscription = supabaseClient
-        .channel("public:messages")
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
-          const msg = payload.new;
-          if (!activeChatPartner) return;
-
-          const isCurrentChat =
-            (msg.sender_id === currentUser.id && msg.receiver_id === activeChatPartner.id) ||
-            (msg.sender_id === activeChatPartner.id && msg.receiver_id === currentUser.id);
-
-          if (isCurrentChat) {
-            appendMessageBubble(msg);
-          }
-        })
-        .subscribe();
-    }
-  </script>
-</body>
-</html>
