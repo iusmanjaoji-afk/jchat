@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -726,12 +726,12 @@
     <div class="logo">JChat</div>
     <div class="header-actions">
       <a class="download-app-btn" href="./downloads/jchat.apk" download="JChat.apk">⬇ App</a>
-      <button id="logoutHeaderBtn" onclick="logoutUser()">Logout</button>
+      <button id="logoutHeaderBtn" type="button">Logout</button>
     </div>
   </header>
 
   <!-- STORY VIEWER MODAL -->
-  <div id="storyModal" onclick="if(event.target.id==='storyModal') closeStoryModal()">
+  <div id="storyModal">
     <div class="story-card">
       <div class="story-card-header">
         <div class="left">
@@ -741,7 +741,7 @@
             <small id="storyModalTime" style="display:block; color:#aaa; font-size:11px;"></small>
           </div>
         </div>
-        <button class="close-story-btn" onclick="closeStoryModal()">✕</button>
+        <button id="closeStoryBtn" class="close-story-btn" type="button">✕</button>
       </div>
       <img id="storyModalImage" class="story-photo" src="" alt="Story photo">
       <p id="storyModalCaption" class="story-caption"></p>
@@ -754,8 +754,8 @@
     <p id="authSubtitle">Log in to your account to join the conversation.</p>
 
     <div class="auth-mode-toggle" role="tablist">
-      <button type="button" id="loginModeBtn" class="auth-mode-btn active" onclick="setAuthMode('login')">Login</button>
-      <button type="button" id="signupModeBtn" class="auth-mode-btn" onclick="setAuthMode('signup')">Sign Up</button>
+      <button type="button" id="loginModeBtn" class="auth-mode-btn active">Login</button>
+      <button type="button" id="signupModeBtn" class="auth-mode-btn">Sign Up</button>
     </div>
 
     <div id="signupFields" class="hidden">
@@ -767,11 +767,11 @@
 
     <div class="password-field">
       <input id="authPassword" type="password" placeholder="Password (min 8 chars)" autocomplete="current-password">
-      <button type="button" id="togglePassBtn" class="toggle-pass-btn" onclick="toggleAuthPassword()">Show</button>
+      <button type="button" id="togglePassBtn" class="toggle-pass-btn">Show</button>
     </div>
 
     <div class="auth-buttons">
-      <button type="button" id="authSubmitBtn" class="auth-submit-btn" onclick="submitAuth()">Login</button>
+      <button type="button" id="authSubmitBtn" class="auth-submit-btn">Login</button>
     </div>
 
     <p id="authMessage"></p>
@@ -784,11 +784,11 @@
     <!-- 1. HOME TAB -->
     <div id="homeTab" class="tab-view active">
       <section id="storiesBar" class="stories">
-        <div class="story add-story" onclick="document.getElementById('storyFileInput').click()">
+        <div class="story add-story" id="addStoryBtn">
           <img id="addStoryAvatar" src="https://i.pravatar.cc/100?img=12" alt="Add Story">
           <p>+ Add Story</p>
         </div>
-        <input id="storyFileInput" type="file" accept="image/*" style="display:none" onchange="uploadStory()">
+        <input id="storyFileInput" type="file" accept="image/*" style="display:none">
       </section>
 
       <section class="create-post">
@@ -799,10 +799,10 @@
         <div class="create-post-footer">
           <div>
             <label for="postImageInput" class="image-upload-label">📷 Photo</label>
-            <input id="postImageInput" type="file" accept="image/*" style="display:none" onchange="showSelectedFileName()">
+            <input id="postImageInput" type="file" accept="image/*" style="display:none">
             <span id="imageFileName"></span>
           </div>
-          <button id="postBtn" onclick="createPost()">Post</button>
+          <button id="postBtn" type="button">Post</button>
         </div>
       </section>
 
@@ -823,13 +823,13 @@
 
       <div id="chatRoom" class="section-card">
         <div class="chat-header">
-          <button class="back-btn" onclick="closeChatRoom()">← Back</button>
+          <button id="backFromChatBtn" class="back-btn" type="button">← Back</button>
           <strong id="chatPartnerName">Chat</strong>
         </div>
         <div id="chatMessages" class="chat-messages"></div>
         <div class="chat-input-bar">
-          <input id="chatMessageInput" type="text" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendDirectMessage()">
-          <button onclick="sendDirectMessage()">Send</button>
+          <input id="chatMessageInput" type="text" placeholder="Type a message...">
+          <button id="sendChatMsgBtn" type="button">Send</button>
         </div>
       </div>
     </div>
@@ -838,7 +838,7 @@
     <div id="exploreTab" class="tab-view">
       <div class="section-card">
         <h3 style="margin-bottom: 12px; color: #7c83ff;">Discover People</h3>
-        <input id="exploreSearchInput" type="text" placeholder="Search by name or username..." oninput="filterExploreUsers()" style="width:100%; padding:12px; border-radius:10px; border:none; background:#292a31; color:white; margin-bottom:12px; outline:none;">
+        <input id="exploreSearchInput" type="text" placeholder="Search by name or username..." style="width:100%; padding:12px; border-radius:10px; border:none; background:#292a31; color:white; margin-bottom:12px; outline:none;">
         <div id="exploreUsersList"></div>
       </div>
     </div>
@@ -850,7 +850,7 @@
           <img id="profileAvatar" src="https://i.pravatar.cc/150?img=12" alt="Profile">
           <div>
             <label for="avatarFileInput" class="avatar-upload-btn">Change Profile Photo</label>
-            <input id="avatarFileInput" type="file" accept="image/*" style="display:none" onchange="uploadProfileAvatar()">
+            <input id="avatarFileInput" type="file" accept="image/*" style="display:none">
           </div>
           <h2 id="profileDisplayName">Loading...</h2>
           <p id="profileDisplayUsername" style="color: #7c83ff; font-size: 14px; margin-top: 4px;">@username</p>
@@ -863,7 +863,7 @@
           <label style="font-size: 12px; color: #aaa;">Bio</label>
           <textarea id="editBio" rows="2" placeholder="Write a short bio..."></textarea>
 
-          <button id="saveProfileBtn" onclick="updateProfile()">Save Profile</button>
+          <button id="saveProfileBtn" type="button">Save Profile</button>
         </div>
       </div>
 
@@ -875,16 +875,16 @@
 
   <!-- BOTTOM NAVIGATION -->
   <nav id="bottomNav">
-    <button id="nav-home" class="active" onclick="switchTab('home')">
+    <button id="nav-home" class="active" type="button">
       <span>⌂</span>Home
     </button>
-    <button id="nav-chats" onclick="switchTab('chats')">
+    <button id="nav-chats" type="button">
       <span>✉</span>Chats
     </button>
-    <button id="nav-explore" onclick="switchTab('explore')">
+    <button id="nav-explore" type="button">
       <span>⌕</span>Explore
     </button>
-    <button id="nav-profile" onclick="switchTab('profile')">
+    <button id="nav-profile" type="button">
       <span>☻</span>Profile
     </button>
   </nav>
@@ -945,6 +945,40 @@
         loginUser();
       }
     }
+
+    // Bind core UI buttons directly so they always respond even in mobile WebViews
+    document.getElementById("loginModeBtn").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("signupModeBtn").addEventListener("click", () => setAuthMode("signup"));
+    document.getElementById("togglePassBtn").addEventListener("click", toggleAuthPassword);
+    document.getElementById("authSubmitBtn").addEventListener("click", submitAuth);
+    document.getElementById("logoutHeaderBtn").addEventListener("click", logoutUser);
+
+    document.getElementById("authPassword").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitAuth();
+    });
+    document.getElementById("authEmail").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitAuth();
+    });
+
+    document.getElementById("storyModal").addEventListener("click", (e) => {
+      if (e.target.id === "storyModal") closeStoryModal();
+    });
+    document.getElementById("closeStoryBtn").addEventListener("click", closeStoryModal);
+    document.getElementById("postImageInput").addEventListener("change", showSelectedFileName);
+    document.getElementById("postBtn").addEventListener("click", createPost);
+    document.getElementById("backFromChatBtn").addEventListener("click", closeChatRoom);
+    document.getElementById("sendChatMsgBtn").addEventListener("click", sendDirectMessage);
+    document.getElementById("chatMessageInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendDirectMessage();
+    });
+    document.getElementById("exploreSearchInput").addEventListener("input", filterExploreUsers);
+    document.getElementById("avatarFileInput").addEventListener("change", uploadProfileAvatar);
+    document.getElementById("saveProfileBtn").addEventListener("click", updateProfile);
+
+    document.getElementById("nav-home").addEventListener("click", () => switchTab("home"));
+    document.getElementById("nav-chats").addEventListener("click", () => switchTab("chats"));
+    document.getElementById("nav-explore").addEventListener("click", () => switchTab("explore"));
+    document.getElementById("nav-profile").addEventListener("click", () => switchTab("profile"));
 
     // 2. AUTH STATE LISTENER
     supabaseClient.auth.onAuthStateChange(async (event, session) => {
@@ -1135,6 +1169,17 @@
       loadStories();
     }
 
+    function bindStoryBarEvents() {
+      const addStoryBtn = document.getElementById("addStoryBtn");
+      const storyFileInput = document.getElementById("storyFileInput");
+      if (addStoryBtn && storyFileInput) {
+        addStoryBtn.addEventListener("click", () => storyFileInput.click());
+      }
+      if (storyFileInput) {
+        storyFileInput.addEventListener("change", uploadStory);
+      }
+    }
+
     async function loadStories() {
       const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
@@ -1156,12 +1201,13 @@
       const myAvatar = getAvatarUrl(currentUser.id, currentProfile?.avatar_url);
 
       bar.innerHTML = `
-        <div class="story add-story" onclick="document.getElementById('storyFileInput').click()">
+        <div class="story add-story" id="addStoryBtn">
           <img id="addStoryAvatar" src="${myAvatar}" alt="Add Story">
           <p>+ Add Story</p>
         </div>
-        <input id="storyFileInput" type="file" accept="image/*" style="display:none" onchange="uploadStory()">
+        <input id="storyFileInput" type="file" accept="image/*" style="display:none">
       `;
+      bindStoryBarEvents();
 
       storiesCache.forEach((story, index) => {
         const author = story.profiles?.full_name || story.profiles?.username || "User";
@@ -1170,7 +1216,7 @@
 
         const div = document.createElement("div");
         div.className = "story";
-        div.onclick = () => openStoryModal(index);
+        div.addEventListener("click", () => openStoryModal(index));
 
         const img = document.createElement("img");
         img.src = avatar;
@@ -1184,6 +1230,8 @@
         bar.appendChild(div);
       });
     }
+
+    bindStoryBarEvents();
 
     function openStoryModal(index) {
       const story = storiesCache[index];
@@ -1283,3 +1331,389 @@
         .eq("user_id", currentUser.id);
 
       if (error) {
+        alert("Failed to delete post: " + error.message);
+        return;
+      }
+
+      loadPosts();
+      if (document.getElementById("profileTab").classList.contains("active")) {
+        loadPosts(currentUser.id, "myPostsFeed");
+      }
+    }
+
+    async function loadPosts(filterUserId = null, targetElementId = "feed") {
+      const feed = document.getElementById(targetElementId);
+
+      let query = supabaseClient
+        .from("posts")
+        .select(`
+          id,
+          content,
+          image_url,
+          created_at,
+          user_id,
+          profiles ( full_name, username, avatar_url ),
+          likes ( user_id ),
+          comments ( id, content, created_at, profiles ( full_name, username ) )
+        `)
+        .order("created_at", { ascending: false });
+
+      if (filterUserId) {
+        query = query.eq("user_id", filterUserId);
+      }
+
+      const { data: posts, error } = await query;
+
+      if (error) {
+        feed.innerHTML = `<p class="empty-message">Error loading posts: ${error.message}</p>`;
+        return;
+      }
+
+      if (!posts || posts.length === 0) {
+        feed.innerHTML = `<p class="empty-message">No posts yet.</p>`;
+        return;
+      }
+
+      feed.innerHTML = "";
+      posts.forEach(post => {
+        const authorName = post.profiles?.full_name || post.profiles?.username || "JChat User";
+        const avatarSrc = getAvatarUrl(post.user_id, post.profiles?.avatar_url);
+        const timeString = new Date(post.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const likesList = post.likes || [];
+        const commentsList = post.comments || [];
+        const isLikedByMe = likesList.some(l => l.user_id === currentUser.id);
+        const isOwner = post.user_id === currentUser.id;
+
+        const article = document.createElement("article");
+        article.className = "post";
+
+        article.innerHTML = `
+          <div class="post-header">
+            <div class="post-header-left">
+              <img src="${avatarSrc}" alt="Avatar">
+              <div>
+                <strong class="author-name"></strong>
+                <small>${timeString}</small>
+              </div>
+            </div>
+            ${isOwner ? `<button class="delete-post-btn" type="button">🗑 Delete</button>` : ""}
+          </div>
+          ${post.content ? `<p class="post-text"></p>` : ""}
+          ${post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post photo">` : ""}
+          <div class="post-actions">
+            <button class="like-btn ${isLikedByMe ? 'liked' : ''}" type="button">
+              ${isLikedByMe ? '♥' : '♡'} ${likesList.length} Like${likesList.length === 1 ? '' : 's'}
+            </button>
+            <button class="comment-toggle-btn" type="button">
+              💬 ${commentsList.length} Comment${commentsList.length === 1 ? '' : 's'}
+            </button>
+            <button class="share-post-btn" type="button">↗ Share</button>
+          </div>
+          <div id="comments-${post.id}" class="comments-box">
+            <div id="comments-list-${post.id}"></div>
+            <div class="comment-form">
+              <input id="comment-input-${post.id}" type="text" placeholder="Write a comment...">
+              <button class="comment-send-btn" type="button">Send</button>
+            </div>
+          </div>
+        `;
+
+        article.querySelector(".author-name").textContent = authorName;
+        if (post.content) {
+          article.querySelector(".post-text").textContent = post.content;
+        }
+
+        const deleteBtn = article.querySelector(".delete-post-btn");
+        if (deleteBtn) deleteBtn.addEventListener("click", () => deletePost(post.id));
+
+        article.querySelector(".like-btn").addEventListener("click", () => toggleLike(post.id, isLikedByMe));
+        article.querySelector(".comment-toggle-btn").addEventListener("click", () => toggleCommentsBox(post.id));
+        article.querySelector(".share-post-btn").addEventListener("click", sharePost);
+        article.querySelector(".comment-send-btn").addEventListener("click", () => addComment(post.id));
+
+        const commentsContainer = article.querySelector(`#comments-list-${post.id}`);
+        commentsList.forEach(c => {
+          const cDiv = document.createElement("div");
+          cDiv.className = "comment-item";
+          const cAuthor = document.createElement("strong");
+          cAuthor.textContent = c.profiles?.full_name || c.profiles?.username || "User";
+          const cText = document.createTextNode(c.content);
+          cDiv.appendChild(cAuthor);
+          cDiv.appendChild(cText);
+          commentsContainer.appendChild(cDiv);
+        });
+
+        feed.appendChild(article);
+      });
+    }
+
+    async function toggleLike(postId, currentlyLiked) {
+      if (currentlyLiked) {
+        await supabaseClient
+          .from("likes")
+          .delete()
+          .eq("post_id", postId)
+          .eq("user_id", currentUser.id);
+      } else {
+        await supabaseClient
+          .from("likes")
+          .insert({ post_id: postId, user_id: currentUser.id });
+      }
+      loadPosts();
+    }
+
+    function toggleCommentsBox(postId) {
+      const box = document.getElementById(`comments-${postId}`);
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    async function addComment(postId) {
+      const input = document.getElementById(`comment-input-${postId}`);
+      const content = input.value.trim();
+      if (!content) return;
+
+      const { error } = await supabaseClient
+        .from("comments")
+        .insert({
+          post_id: postId,
+          user_id: currentUser.id,
+          content: content
+        });
+
+      if (error) {
+        alert("Failed to comment: " + error.message);
+        return;
+      }
+
+      loadPosts();
+    }
+
+    function sharePost() {
+      if (navigator.share) {
+        navigator.share({ title: "JChat", text: "Check out this post on JChat!" });
+      } else {
+        alert("Link copied to clipboard!");
+      }
+    }
+
+    // 7. PROFILE TAB & CUSTOM AVATAR UPLOAD
+    async function loadProfileTab() {
+      await ensureProfileExists();
+      syncAvatarsAcrossUI();
+      document.getElementById("profileDisplayName").textContent = currentProfile.full_name || "JChat User";
+      document.getElementById("profileDisplayUsername").textContent = "@" + (currentProfile.username || "user");
+      document.getElementById("editFullName").value = currentProfile.full_name || "";
+      document.getElementById("editBio").value = currentProfile.bio || "";
+
+      loadPosts(currentUser.id, "myPostsFeed");
+    }
+
+    async function uploadProfileAvatar() {
+      const fileInput = document.getElementById("avatarFileInput");
+      const file = fileInput.files[0];
+      if (!file || !currentUser) return;
+
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("avatars")
+        .upload(fileName, file);
+
+      if (uploadError) {
+        alert("Avatar upload failed: " + uploadError.message);
+        fileInput.value = "";
+        return;
+      }
+
+      const { data: urlData } = supabaseClient.storage
+        .from("avatars")
+        .getPublicUrl(fileName);
+
+      const { error: updateError } = await supabaseClient
+        .from("profiles")
+        .update({ avatar_url: urlData.publicUrl })
+        .eq("id", currentUser.id);
+
+      fileInput.value = "";
+
+      if (updateError) {
+        alert("Could not save avatar: " + updateError.message);
+        return;
+      }
+
+      currentProfile.avatar_url = urlData.publicUrl;
+      syncAvatarsAcrossUI();
+      loadPosts();
+      loadPosts(currentUser.id, "myPostsFeed");
+      alert("Profile photo updated!");
+    }
+
+    async function updateProfile() {
+      const newName = document.getElementById("editFullName").value.trim();
+      const newBio = document.getElementById("editBio").value.trim();
+      const btn = document.getElementById("saveProfileBtn");
+
+      if (!newName) {
+        alert("Name cannot be empty.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const { error } = await supabaseClient
+        .from("profiles")
+        .update({ full_name: newName, bio: newBio })
+        .eq("id", currentUser.id);
+
+      btn.disabled = false;
+      btn.textContent = "Save Profile";
+
+      if (error) {
+        alert("Update failed: " + error.message);
+        return;
+      }
+
+      alert("Profile updated!");
+      loadProfileTab();
+    }
+
+    // 8. EXPLORE & DIRECT MESSAGES (CHATS)
+    async function loadAllUsers() {
+      const { data: users } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .neq("id", currentUser.id);
+
+      allUsersCache = users || [];
+      renderUsersList(allUsersCache, "chatUsersList");
+      renderUsersList(allUsersCache, "exploreUsersList");
+    }
+
+    function filterExploreUsers() {
+      const term = document.getElementById("exploreSearchInput").value.toLowerCase();
+      const filtered = allUsersCache.filter(u =>
+        (u.full_name || "").toLowerCase().includes(term) ||
+        (u.username || "").toLowerCase().includes(term)
+      );
+      renderUsersList(filtered, "exploreUsersList");
+    }
+
+    function renderUsersList(users, containerId) {
+      const container = document.getElementById(containerId);
+      if (!users || users.length === 0) {
+        container.innerHTML = `<p class="empty-message">No other users found yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      users.forEach(user => {
+        const div = document.createElement("div");
+        div.className = "user-list-item";
+        div.innerHTML = `
+          <div class="user-info">
+            <img src="${getAvatarUrl(user.id, user.avatar_url)}" alt="User">
+            <div>
+              <strong class="u-name"></strong>
+              <small style="display:block; color:#aaa;" class="u-handle"></small>
+            </div>
+          </div>
+          <button class="chat-btn" type="button">Message</button>
+        `;
+        div.querySelector(".u-name").textContent = user.full_name || "JChat User";
+        div.querySelector(".u-handle").textContent = "@" + (user.username || "user");
+        div.querySelector(".chat-btn").addEventListener("click", () => {
+          switchTab("chats");
+          openChatRoom(user);
+        });
+        container.appendChild(div);
+      });
+    }
+
+    async function openChatRoom(partner) {
+      activeChatPartner = partner;
+      document.getElementById("userListSection").style.display = "none";
+      document.getElementById("chatRoom").style.display = "block";
+      document.getElementById("chatPartnerName").textContent = partner.full_name || partner.username;
+
+      await loadConversation();
+    }
+
+    function closeChatRoom() {
+      activeChatPartner = null;
+      document.getElementById("chatRoom").style.display = "none";
+      document.getElementById("userListSection").style.display = "block";
+    }
+
+    async function loadConversation() {
+      if (!activeChatPartner) return;
+
+      const { data: messages } = await supabaseClient
+        .from("messages")
+        .select("*")
+        .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChatPartner.id}),and(sender_id.eq.${activeChatPartner.id},receiver_id.eq.${currentUser.id})`)
+        .order("created_at", { ascending: true });
+
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = "";
+
+      (messages || []).forEach(msg => {
+        appendMessageBubble(msg);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendMessageBubble(msg) {
+      const box = document.getElementById("chatMessages");
+      const bubble = document.createElement("div");
+      const isMine = msg.sender_id === currentUser.id;
+      bubble.className = `msg-bubble ${isMine ? "msg-sent" : "msg-received"}`;
+      bubble.textContent = msg.content;
+      box.appendChild(bubble);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendDirectMessage() {
+      if (!activeChatPartner) return;
+      const input = document.getElementById("chatMessageInput");
+      const content = input.value.trim();
+      if (!content) return;
+
+      input.value = "";
+
+      const { error } = await supabaseClient
+        .from("messages")
+        .insert({
+          sender_id: currentUser.id,
+          receiver_id: activeChatPartner.id,
+          content: content
+        });
+
+      if (error) {
+        alert("Message failed: " + error.message);
+      }
+    }
+
+    function subscribeToMessages() {
+      if (messageSubscription) supabaseClient.removeChannel(messageSubscription);
+
+      messageSubscription = supabaseClient
+        .channel("public:messages")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+          const msg = payload.new;
+          if (!activeChatPartner) return;
+
+          const isCurrentChat =
+            (msg.sender_id === currentUser.id && msg.receiver_id === activeChatPartner.id) ||
+            (msg.sender_id === activeChatPartner.id && msg.receiver_id === currentUser.id);
+
+          if (isCurrentChat) {
+            appendMessageBubble(msg);
+          }
+        })
+        .subscribe();
+    }
+  </script>
+</body>
+</html>
