@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -137,22 +137,101 @@
       gap: 14px;
       padding: 16px;
       overflow-x: auto;
+      align-items: flex-start;
     }
 
     .story {
-      min-width: 65px;
+      min-width: 72px;
+      max-width: 72px;
       text-align: center;
       font-size: 12px;
+      cursor: pointer;
     }
 
     .story img {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       border: 3px solid #7775ff;
-      padding: 3px;
+      padding: 2px;
       margin-bottom: 6px;
       object-fit: cover;
+    }
+
+    .story.add-story img {
+      border-style: dashed;
+      border-color: #aaa;
+    }
+
+    .story p {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* STORY MODAL */
+    #storyModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 50;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .story-card {
+      background: #1b1c22;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      overflow: hidden;
+      padding-bottom: 16px;
+    }
+
+    .story-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+    }
+
+    .story-card-header .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .story-card-header img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .story-card img.story-photo {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-caption {
+      padding: 12px 15px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .close-story-btn {
+      background: #292a31;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
     }
 
     /* CREATE POST */
@@ -227,9 +306,15 @@
 
     .post-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .post-header-left {
+      display: flex;
       align-items: center;
       gap: 10px;
-      padding: 15px;
     }
 
     .post-header img {
@@ -243,6 +328,19 @@
       display: block;
       color: #aaa;
       margin-top: 3px;
+    }
+
+    .delete-post-btn {
+      background: none;
+      border: none;
+      color: #ff6b6b;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .delete-post-btn:hover {
+      background: rgba(255, 107, 107, 0.12);
     }
 
     .post-text {
@@ -323,7 +421,7 @@
       font-weight: bold;
     }
 
-    /* CHATS TAB */
+    /* CHATS & EXPLORE */
     .section-card {
       background: #1b1c22;
       margin: 14px 10px;
@@ -353,6 +451,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
+      object-fit: cover;
     }
 
     .chat-btn {
@@ -444,15 +543,28 @@
     /* PROFILE TAB */
     .profile-header {
       text-align: center;
-      padding: 20px 10px;
+      padding: 20px 10px 10px;
     }
 
     .profile-header img {
-      width: 85px;
-      height: 85px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
       border: 3px solid #7775ff;
       margin-bottom: 10px;
+      object-fit: cover;
+    }
+
+    .avatar-upload-btn {
+      display: inline-block;
+      background: #292a31;
+      color: #7c83ff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      cursor: pointer;
     }
 
     .profile-form input, .profile-form textarea {
@@ -464,6 +576,7 @@
       color: white;
       margin: 8px 0;
       font-family: inherit;
+      outline: none;
     }
 
     .profile-form button {
@@ -526,6 +639,24 @@
     </div>
   </header>
 
+  <!-- STORY VIEWER MODAL -->
+  <div id="storyModal" onclick="if(event.target.id==='storyModal') closeStoryModal()">
+    <div class="story-card">
+      <div class="story-card-header">
+        <div class="left">
+          <img id="storyModalAvatar" src="" alt="Author">
+          <div>
+            <strong id="storyModalAuthor"></strong>
+            <small id="storyModalTime" style="display:block; color:#aaa; font-size:11px;"></small>
+          </div>
+        </div>
+        <button class="close-story-btn" onclick="closeStoryModal()">✕</button>
+      </div>
+      <img id="storyModalImage" class="story-photo" src="" alt="Story photo">
+      <p id="storyModalCaption" class="story-caption"></p>
+    </div>
+  </div>
+
   <!-- AUTHENTICATION SCREEN -->
   <section id="authSection" class="auth-box">
     <h2>Welcome to JChat</h2>
@@ -549,27 +680,12 @@
 
     <!-- 1. HOME TAB -->
     <div id="homeTab" class="tab-view active">
-      <section class="stories">
-        <div class="story">
-          <img src="https://i.pravatar.cc/100?img=12" alt="Story">
-          <p>Your Story</p>
+      <section id="storiesBar" class="stories">
+        <div class="story add-story" onclick="document.getElementById('storyFileInput').click()">
+          <img id="addStoryAvatar" src="https://i.pravatar.cc/100?img=12" alt="Add Story">
+          <p>+ Add Story</p>
         </div>
-        <div class="story">
-          <img src="https://i.pravatar.cc/100?img=5" alt="Story">
-          <p>Ahmed</p>
-        </div>
-        <div class="story">
-          <img src="https://i.pravatar.cc/100?img=8" alt="Story">
-          <p>Maryam</p>
-        </div>
-        <div class="story">
-          <img src="https://i.pravatar.cc/100?img=15" alt="Story">
-          <p>Daniel</p>
-        </div>
-        <div class="story">
-          <img src="https://i.pravatar.cc/100?img=20" alt="Story">
-          <p>Fatima</p>
-        </div>
+        <input id="storyFileInput" type="file" accept="image/*" style="display:none" onchange="uploadStory()">
       </section>
 
       <section class="create-post">
@@ -629,6 +745,10 @@
       <div class="section-card">
         <div class="profile-header">
           <img id="profileAvatar" src="https://i.pravatar.cc/150?img=12" alt="Profile">
+          <div>
+            <label for="avatarFileInput" class="avatar-upload-btn">Change Profile Photo</label>
+            <input id="avatarFileInput" type="file" accept="image/*" style="display:none" onchange="uploadProfileAvatar()">
+          </div>
           <h2 id="profileDisplayName">Loading...</h2>
           <p id="profileDisplayUsername" style="color: #7c83ff; font-size: 14px; margin-top: 4px;">@username</p>
         </div>
@@ -676,7 +796,12 @@
     let currentProfile = null;
     let activeChatPartner = null;
     let allUsersCache = [];
+    let storiesCache = [];
     let messageSubscription = null;
+
+    function getAvatarUrl(userId, customAvatarUrl) {
+      return customAvatarUrl || `https://i.pravatar.cc/100?u=${userId}`;
+    }
 
     // 2. AUTH STATE LISTENER
     supabaseClient.auth.onAuthStateChange(async (event, session) => {
@@ -688,6 +813,8 @@
         document.getElementById("logoutHeaderBtn").style.display = "inline-block";
 
         await ensureProfileExists();
+        syncAvatarsAcrossUI();
+        loadStories();
         loadPosts();
         loadAllUsers();
         subscribeToMessages();
@@ -700,6 +827,13 @@
       }
     });
 
+    function syncAvatarsAcrossUI() {
+      const myAvatar = getAvatarUrl(currentUser.id, currentProfile?.avatar_url);
+      document.getElementById("createPostAvatar").src = myAvatar;
+      document.getElementById("addStoryAvatar").src = myAvatar;
+      document.getElementById("profileAvatar").src = myAvatar;
+    }
+
     // 3. TAB NAVIGATION
     function switchTab(tabName) {
       document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
@@ -708,7 +842,10 @@
       document.getElementById(tabName + "Tab").classList.add("active");
       document.getElementById("nav-" + tabName).classList.add("active");
 
-      if (tabName === "home") loadPosts();
+      if (tabName === "home") {
+        loadStories();
+        loadPosts();
+      }
       if (tabName === "chats") loadAllUsers();
       if (tabName === "explore") loadAllUsers();
       if (tabName === "profile") loadProfileTab();
@@ -790,7 +927,116 @@
       }
     }
 
-    // 5. POSTS, IMAGES, LIKES & COMMENTS
+    // 5. STORIES
+    async function uploadStory() {
+      const fileInput = document.getElementById("storyFileInput");
+      const file = fileInput.files[0];
+      if (!file || !currentUser) return;
+
+      const caption = prompt("Optional caption for your story:") || "";
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("stories")
+        .upload(fileName, file);
+
+      if (uploadError) {
+        alert("Story upload failed: " + uploadError.message);
+        fileInput.value = "";
+        return;
+      }
+
+      const { data: urlData } = supabaseClient.storage
+        .from("stories")
+        .getPublicUrl(fileName);
+
+      const { error: insertError } = await supabaseClient
+        .from("stories")
+        .insert({
+          user_id: currentUser.id,
+          image_url: urlData.publicUrl,
+          caption: caption.trim()
+        });
+
+      fileInput.value = "";
+
+      if (insertError) {
+        alert("Could not save story: " + insertError.message);
+        return;
+      }
+
+      loadStories();
+    }
+
+    async function loadStories() {
+      const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+
+      const { data: stories } = await supabaseClient
+        .from("stories")
+        .select(`
+          id,
+          user_id,
+          image_url,
+          caption,
+          created_at,
+          profiles ( full_name, username, avatar_url )
+        `)
+        .gte("created_at", twentyFourHoursAgo)
+        .order("created_at", { ascending: false });
+
+      storiesCache = stories || [];
+      const bar = document.getElementById("storiesBar");
+      const myAvatar = getAvatarUrl(currentUser.id, currentProfile?.avatar_url);
+
+      bar.innerHTML = `
+        <div class="story add-story" onclick="document.getElementById('storyFileInput').click()">
+          <img id="addStoryAvatar" src="${myAvatar}" alt="Add Story">
+          <p>+ Add Story</p>
+        </div>
+        <input id="storyFileInput" type="file" accept="image/*" style="display:none" onchange="uploadStory()">
+      `;
+
+      storiesCache.forEach((story, index) => {
+        const author = story.profiles?.full_name || story.profiles?.username || "User";
+        const firstName = author.split(" ")[0];
+        const avatar = getAvatarUrl(story.user_id, story.profiles?.avatar_url);
+
+        const div = document.createElement("div");
+        div.className = "story";
+        div.onclick = () => openStoryModal(index);
+
+        const img = document.createElement("img");
+        img.src = avatar;
+        img.alt = firstName;
+
+        const p = document.createElement("p");
+        p.textContent = story.user_id === currentUser.id ? "Your Story" : firstName;
+
+        div.appendChild(img);
+        div.appendChild(p);
+        bar.appendChild(div);
+      });
+    }
+
+    function openStoryModal(index) {
+      const story = storiesCache[index];
+      if (!story) return;
+
+      const author = story.profiles?.full_name || story.profiles?.username || "JChat User";
+      document.getElementById("storyModalAvatar").src = getAvatarUrl(story.user_id, story.profiles?.avatar_url);
+      document.getElementById("storyModalAuthor").textContent = author;
+      document.getElementById("storyModalTime").textContent = new Date(story.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById("storyModalImage").src = story.image_url;
+      document.getElementById("storyModalCaption").textContent = story.caption || "";
+      document.getElementById("storyModal").style.display = "flex";
+    }
+
+    function closeStoryModal() {
+      document.getElementById("storyModal").style.display = "none";
+    }
+
+    // 6. POSTS, DELETION, IMAGES, LIKES & COMMENTS
     function showSelectedFileName() {
       const fileInput = document.getElementById("postImageInput");
       const label = document.getElementById("imageFileName");
@@ -816,7 +1062,6 @@
 
       let imageUrl = null;
 
-      // Upload image if attached
       if (file) {
         const fileExt = file.name.split('.').pop();
         const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
@@ -861,6 +1106,27 @@
       loadPosts();
     }
 
+    async function deletePost(postId) {
+      const confirmed = confirm("Delete this post permanently?");
+      if (!confirmed) return;
+
+      const { error } = await supabaseClient
+        .from("posts")
+        .delete()
+        .eq("id", postId)
+        .eq("user_id", currentUser.id);
+
+      if (error) {
+        alert("Failed to delete post: " + error.message);
+        return;
+      }
+
+      loadPosts();
+      if (document.getElementById("profileTab").classList.contains("active")) {
+        loadPosts(currentUser.id, "myPostsFeed");
+      }
+    }
+
     async function loadPosts(filterUserId = null, targetElementId = "feed") {
       const feed = document.getElementById(targetElementId);
 
@@ -872,7 +1138,7 @@
           image_url,
           created_at,
           user_id,
-          profiles ( full_name, username ),
+          profiles ( full_name, username, avatar_url ),
           likes ( user_id ),
           comments ( id, content, created_at, profiles ( full_name, username ) )
         `)
@@ -897,21 +1163,26 @@
       feed.innerHTML = "";
       posts.forEach(post => {
         const authorName = post.profiles?.full_name || post.profiles?.username || "JChat User";
+        const avatarSrc = getAvatarUrl(post.user_id, post.profiles?.avatar_url);
         const timeString = new Date(post.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const likesList = post.likes || [];
         const commentsList = post.comments || [];
         const isLikedByMe = likesList.some(l => l.user_id === currentUser.id);
+        const isOwner = post.user_id === currentUser.id;
 
         const article = document.createElement("article");
         article.className = "post";
 
         article.innerHTML = `
           <div class="post-header">
-            <img src="https://i.pravatar.cc/100?u=${post.user_id}" alt="Avatar">
-            <div>
-              <strong class="author-name"></strong>
-              <small>${timeString}</small>
+            <div class="post-header-left">
+              <img src="${avatarSrc}" alt="Avatar">
+              <div>
+                <strong class="author-name"></strong>
+                <small>${timeString}</small>
+              </div>
             </div>
+            ${isOwner ? `<button class="delete-post-btn" onclick="deletePost('${post.id}')">🗑 Delete</button>` : ""}
           </div>
           ${post.content ? `<p class="post-text"></p>` : ""}
           ${post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post photo">` : ""}
@@ -938,7 +1209,6 @@
           article.querySelector(".post-text").textContent = post.content;
         }
 
-        // Populate comments safely
         const commentsContainer = article.querySelector(`#comments-list-${post.id}`);
         commentsList.forEach(c => {
           const cDiv = document.createElement("div");
@@ -1004,16 +1274,57 @@
       }
     }
 
-    // 6. PROFILE TAB
+    // 7. PROFILE TAB & CUSTOM AVATAR UPLOAD
     async function loadProfileTab() {
       await ensureProfileExists();
-      document.getElementById("profileAvatar").src = `https://i.pravatar.cc/150?u=${currentUser.id}`;
+      syncAvatarsAcrossUI();
       document.getElementById("profileDisplayName").textContent = currentProfile.full_name || "JChat User";
       document.getElementById("profileDisplayUsername").textContent = "@" + (currentProfile.username || "user");
       document.getElementById("editFullName").value = currentProfile.full_name || "";
       document.getElementById("editBio").value = currentProfile.bio || "";
 
       loadPosts(currentUser.id, "myPostsFeed");
+    }
+
+    async function uploadProfileAvatar() {
+      const fileInput = document.getElementById("avatarFileInput");
+      const file = fileInput.files[0];
+      if (!file || !currentUser) return;
+
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("avatars")
+        .upload(fileName, file);
+
+      if (uploadError) {
+        alert("Avatar upload failed: " + uploadError.message);
+        fileInput.value = "";
+        return;
+      }
+
+      const { data: urlData } = supabaseClient.storage
+        .from("avatars")
+        .getPublicUrl(fileName);
+
+      const { error: updateError } = await supabaseClient
+        .from("profiles")
+        .update({ avatar_url: urlData.publicUrl })
+        .eq("id", currentUser.id);
+
+      fileInput.value = "";
+
+      if (updateError) {
+        alert("Could not save avatar: " + updateError.message);
+        return;
+      }
+
+      currentProfile.avatar_url = urlData.publicUrl;
+      syncAvatarsAcrossUI();
+      loadPosts();
+      loadPosts(currentUser.id, "myPostsFeed");
+      alert("Profile photo updated!");
     }
 
     async function updateProfile() {
@@ -1046,7 +1357,7 @@
       loadProfileTab();
     }
 
-    // 7. EXPLORE & DIRECT MESSAGES (CHATS)
+    // 8. EXPLORE & DIRECT MESSAGES (CHATS)
     async function loadAllUsers() {
       const { data: users } = await supabaseClient
         .from("profiles")
@@ -1080,7 +1391,7 @@
         div.className = "user-list-item";
         div.innerHTML = `
           <div class="user-info">
-            <img src="https://i.pravatar.cc/100?u=${user.id}" alt="User">
+            <img src="${getAvatarUrl(user.id, user.avatar_url)}" alt="User">
             <div>
               <strong class="u-name"></strong>
               <small style="display:block; color:#aaa;" class="u-handle"></small>
