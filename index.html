@@ -69,6 +69,7 @@
       max-width: 450px;
       margin-left: auto;
       margin-right: auto;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .auth-box h2 {
@@ -78,8 +79,33 @@
 
     .auth-box p {
       color: #aaa;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
       font-size: 14px;
+    }
+
+    .auth-mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #121318;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .auth-mode-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #aaa;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .auth-mode-btn.active {
+      background: #7775ff;
+      color: white;
     }
 
     .auth-box input {
@@ -87,37 +113,77 @@
       width: 100%;
       padding: 13px;
       margin: 10px 0;
-      border: none;
+      border: 1px solid transparent;
       border-radius: 8px;
       background: #292a31;
       color: white;
       outline: none;
+      font-size: 14px;
+    }
+
+    .auth-box input:focus {
+      border-color: #7775ff;
+    }
+
+    .password-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .password-field input {
+      margin: 0;
+      padding-right: 68px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      background: #1b1c22;
+      color: #c8ceff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .auth-buttons {
       display: flex;
       gap: 10px;
-      margin-top: 15px;
+      margin-top: 16px;
     }
 
-    .auth-box button {
+    .auth-submit-btn {
       flex: 1;
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 8px;
       background: #7775ff;
       color: white;
       font-weight: bold;
+      font-size: 15px;
     }
 
-    .auth-box button.secondary {
-      background: #292a31;
+    .auth-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     #authMessage {
       margin-top: 14px;
       color: #ff9f43;
       font-size: 14px;
+      line-height: 1.4;
+    }
+
+    #authMessage.success {
+      color: #5eead4;
+    }
+
+    .hidden {
+      display: none;
     }
 
     /* TAB VIEWS */
@@ -660,16 +726,27 @@
   <!-- AUTHENTICATION SCREEN -->
   <section id="authSection" class="auth-box">
     <h2>Welcome to JChat</h2>
-    <p>Create an account or log in to join the conversation.</p>
+    <p id="authSubtitle">Log in to your account to join the conversation.</p>
 
-    <input id="authName" placeholder="Full name (for Sign Up)">
-    <input id="authUsername" placeholder="Username (for Sign Up)">
-    <input id="authEmail" type="email" placeholder="Email">
-    <input id="authPassword" type="password" placeholder="Password (min 8 chars)">
+    <div class="auth-mode-toggle" role="tablist">
+      <button type="button" id="loginModeBtn" class="auth-mode-btn active" onclick="setAuthMode('login')">Login</button>
+      <button type="button" id="signupModeBtn" class="auth-mode-btn" onclick="setAuthMode('signup')">Sign Up</button>
+    </div>
+
+    <div id="signupFields" class="hidden">
+      <input id="authName" placeholder="Full name" autocomplete="name">
+      <input id="authUsername" placeholder="Username (e.g. jaoji_jr)" autocomplete="username">
+    </div>
+
+    <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+
+    <div class="password-field">
+      <input id="authPassword" type="password" placeholder="Password (min 8 chars)" autocomplete="current-password">
+      <button type="button" id="togglePassBtn" class="toggle-pass-btn" onclick="toggleAuthPassword()">Show</button>
+    </div>
 
     <div class="auth-buttons">
-      <button onclick="loginUser()">Login</button>
-      <button class="secondary" onclick="registerUser()">Sign Up</button>
+      <button type="button" id="authSubmitBtn" class="auth-submit-btn" onclick="submitAuth()">Login</button>
     </div>
 
     <p id="authMessage"></p>
@@ -798,9 +875,49 @@
     let allUsersCache = [];
     let storiesCache = [];
     let messageSubscription = null;
+    let authMode = "login";
 
     function getAvatarUrl(userId, customAvatarUrl) {
       return customAvatarUrl || `https://i.pravatar.cc/100?u=${userId}`;
+    }
+
+    function setAuthMessage(text, isSuccess = false) {
+      const message = document.getElementById("authMessage");
+      message.textContent = text;
+      message.classList.toggle("success", isSuccess);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isSignup = mode === "signup";
+      document.getElementById("loginModeBtn").classList.toggle("active", !isSignup);
+      document.getElementById("signupModeBtn").classList.toggle("active", isSignup);
+      document.getElementById("signupFields").classList.toggle("hidden", !isSignup);
+      document.getElementById("authSubtitle").textContent = isSignup
+        ? "Create a new account to join the conversation."
+        : "Log in to your account to join the conversation.";
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Login";
+      document.getElementById("authPassword").setAttribute(
+        "autocomplete",
+        isSignup ? "new-password" : "current-password"
+      );
+      setAuthMessage("");
+    }
+
+    function toggleAuthPassword() {
+      const input = document.getElementById("authPassword");
+      const btn = document.getElementById("togglePassBtn");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    }
+
+    function submitAuth() {
+      if (authMode === "signup") {
+        registerUser();
+      } else {
+        loginUser();
+      }
     }
 
     // 2. AUTH STATE LISTENER
@@ -855,55 +972,78 @@
     async function registerUser() {
       const name = document.getElementById("authName").value.trim();
       const username = document.getElementById("authUsername").value.trim();
-      const email = document.getElementById("authEmail").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const password = document.getElementById("authPassword").value;
-      const message = document.getElementById("authMessage");
+      const submitBtn = document.getElementById("authSubmitBtn");
 
       if (!name || !username || !email || !password) {
-        message.textContent = "Please fill in all fields to sign up.";
+        setAuthMessage("Please fill in all fields to sign up.");
         return;
       }
       if (password.length < 8) {
-        message.textContent = "Password must be at least 8 characters.";
+        setAuthMessage("Password must be at least 8 characters.");
         return;
       }
 
-      message.textContent = "Creating account...";
-      const { error } = await supabaseClient.auth.signUp({
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating account...";
+      setAuthMessage("Creating account...", true);
+
+      const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
         options: { data: { full_name: name, username: username } }
       });
 
-      message.textContent = error
-        ? error.message
-        : "Account created! Check your email if confirmation is required, or click Login.";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Create Account";
+
+      if (error) {
+        setAuthMessage(error.message);
+        return;
+      }
+
+      if (data?.session) {
+        setAuthMessage("Account created! Entering JChat...", true);
+      } else {
+        setAuthMessage("Account created! You can now switch to Login and sign in.", true);
+      }
     }
 
     async function loginUser() {
-      const email = document.getElementById("authEmail").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const password = document.getElementById("authPassword").value;
-      const message = document.getElementById("authMessage");
+      const submitBtn = document.getElementById("authSubmitBtn");
 
       if (!email || !password) {
-        message.textContent = "Please enter your email and password.";
+        setAuthMessage("Please enter your email and password.");
         return;
       }
 
-      message.textContent = "Logging in...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Logging in...";
+      setAuthMessage("Logging in...", true);
+
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Login";
+
       if (error) {
-        message.textContent = error.message;
+        if (error.message.toLowerCase().includes("invalid login credentials")) {
+          setAuthMessage("Invalid email or password. If you don't have an account yet, switch to Sign Up.");
+        } else {
+          setAuthMessage(error.message);
+        }
         return;
       }
-      message.textContent = "";
+      setAuthMessage("");
     }
 
     async function logoutUser() {
       if (messageSubscription) supabaseClient.removeChannel(messageSubscription);
       await supabaseClient.auth.signOut();
-      document.getElementById("authMessage").textContent = "You have logged out.";
+      setAuthMessage("You have logged out.", true);
     }
 
     async function ensureProfileExists() {
