@@ -627,7 +627,7 @@
       font-weight: bold;
     }
 
-    /* SHORT-VIDEO REELS FEED (TIKTOK / REELS STYLE) */
+    /* SHORT-VIDEO REELS FEED (TIKTOK SNAP + AUTO-PAUSE) */
     .reels-top-bar {
       display: flex;
       justify-content: space-between;
@@ -673,14 +673,27 @@
       font-size: 14px;
     }
 
+    #reelsFeed {
+      height: calc(100vh - 155px);
+      min-height: 520px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      padding: 0 10px 24px;
+    }
+
     .reel-stage {
       position: relative;
       background: #050608;
-      margin: 12px 10px 18px;
+      margin: 0 auto 16px;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid #222533;
-      min-height: 520px;
+      height: 100%;
+      min-height: 500px;
+      max-height: 76vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -688,8 +701,7 @@
 
     .reel-stage video {
       width: 100%;
-      max-height: 72vh;
-      min-height: 520px;
+      height: 100%;
       object-fit: cover;
       display: block;
       background: #050608;
@@ -700,8 +712,8 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.82) 0%,
-        rgba(0, 0, 0, 0.15) 45%,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.12) 48%,
         rgba(0, 0, 0, 0.35) 100%
       );
       pointer-events: none;
@@ -770,25 +782,25 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .rail-btn-group {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
 
     .rail-circle-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
-      background: rgba(24, 25, 32, 0.72);
+      background: rgba(24, 25, 32, 0.75);
       backdrop-filter: blur(8px);
       color: #fff;
-      font-size: 20px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -797,14 +809,58 @@
 
     .rail-circle-btn.liked {
       color: #ff4d6d;
-      background: rgba(255, 77, 109, 0.2);
+      background: rgba(255, 77, 109, 0.22);
+    }
+
+    .rail-circle-btn.saved {
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.22);
     }
 
     .rail-count {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: #fff;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .reel-comments-drawer {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      background: rgba(18, 19, 26, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #2d3040;
+      border-radius: 18px 18px 0 0;
+      padding: 12px 14px 16px;
+      max-height: 62%;
+      overflow-y: auto;
+    }
+
+    .reel-comments-drawer.open {
+      display: block;
+    }
+
+    .reel-comments-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #8289ff;
+    }
+
+    .reel-close-comments-btn {
+      background: #252732;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
     }
 
     /* CHATS, GROUPS, FOLLOW BUTTONS & ONLINE STATUS */
@@ -1660,6 +1716,7 @@
     let allMessagesCache = [];
     let storiesCache = [];
     let likedReelIds = new Set();
+    let savedReelIds = new Set();
     let followingIds = new Set();
     let followerCount = 0;
     let unreadCounts = {};
@@ -1670,6 +1727,7 @@
     let messageSubscription = null;
     let groupMessageSubscription = null;
     let presenceChannel = null;
+    let reelObserver = null;
     let typingTimeout = null;
     let remoteTypingTimeout = null;
     let authMode = "login";
@@ -1941,7 +1999,15 @@
       document.getElementById("profileAvatar").src = myAvatar;
     }
 
+    function pauseAllReels() {
+      document.querySelectorAll("#reelsFeed video").forEach(vid => {
+        vid.pause();
+      });
+    }
+
     function switchTab(tabName) {
+      pauseAllReels();
+
       document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
       document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
 
@@ -2018,7 +2084,34 @@
       }
     }
 
-    // REELS SYSTEM (VERTICAL FEED + RIGHT ACTION RAIL + UPLOADER)
+    // REELS SYSTEM (TIKTOK SNAP + AUTO-PAUSE + COMMENTS + SAVE)
+    function attachReelScrollObserver() {
+      if (reelObserver) reelObserver.disconnect();
+      const feedEl = document.getElementById("reelsFeed");
+      if (!feedEl) return;
+
+      reelObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const video = entry.target.querySelector("video");
+          if (!video) return;
+
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+            document.querySelectorAll("#reelsFeed video").forEach(other => {
+              if (other !== video) other.pause();
+            });
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, {
+        root: feedEl,
+        threshold: [0, 0.65]
+      });
+
+      feedEl.querySelectorAll(".reel-stage").forEach(stage => reelObserver.observe(stage));
+    }
+
     async function uploadReel() {
       const fileInput = document.getElementById("reelVideoInput");
       const captionInput = document.getElementById("reelCaptionInput");
@@ -2116,6 +2209,59 @@
       }
     }
 
+    async function toggleReelSave(reelId, labelEl, btnEl) {
+      if (!currentUser) return;
+      const isSaved = savedReelIds.has(reelId);
+
+      if (isSaved) {
+        savedReelIds.delete(reelId);
+        btnEl.classList.remove("saved");
+        btnEl.textContent = "☆";
+        if (labelEl) labelEl.textContent = "Save";
+        await supabaseClient.from("saved_reels").delete().eq("reel_id", reelId).eq("user_id", currentUser.id);
+      } else {
+        savedReelIds.add(reelId);
+        btnEl.classList.add("saved");
+        btnEl.textContent = "★";
+        if (labelEl) labelEl.textContent = "Saved";
+        await supabaseClient.from("saved_reels").insert({ reel_id: reelId, user_id: currentUser.id });
+      }
+    }
+
+    async function addReelComment(reelId, drawerEl, countEl) {
+      const input = drawerEl.querySelector(".reel-comment-input");
+      const listEl = drawerEl.querySelector(".reel-comments-list");
+      const content = (input?.value || "").trim();
+      if (!content || !currentUser) return;
+
+      const { data, error } = await supabaseClient
+        .from("reel_comments")
+        .insert({ reel_id: reelId, user_id: currentUser.id, content })
+        .select("id, content, profiles ( full_name, username )")
+        .single();
+
+      if (error) {
+        alert("Could not post comment: " + error.message);
+        return;
+      }
+
+      input.value = "";
+      const emptyMsg = listEl.querySelector(".empty-reel-comment");
+      if (emptyMsg) emptyMsg.remove();
+
+      const row = document.createElement("div");
+      row.className = "comment-item";
+      const author = document.createElement("strong");
+      author.textContent = data.profiles?.full_name || data.profiles?.username || currentProfile?.full_name || "You";
+      row.appendChild(author);
+      row.appendChild(document.createTextNode(data.content));
+      listEl.appendChild(row);
+
+      if (countEl) {
+        countEl.textContent = (parseInt(countEl.textContent, 10) || 0) + 1;
+      }
+    }
+
     async function loadReels() {
       const container = document.getElementById("reelsFeed");
       if (!container) return;
@@ -2136,16 +2282,26 @@
       }
 
       const reelIds = reels.map(r => r.id);
-      const { data: likesRows } = await supabaseClient
-        .from("reel_likes")
-        .select("reel_id, user_id")
-        .in("reel_id", reelIds);
+
+      const [{ data: likesRows }, { data: savedRows }, { data: commentsRows }] = await Promise.all([
+        supabaseClient.from("reel_likes").select("reel_id, user_id").in("reel_id", reelIds),
+        supabaseClient.from("saved_reels").select("reel_id").in("reel_id", reelIds).eq("user_id", currentUser.id),
+        supabaseClient.from("reel_comments").select("id, reel_id, content, created_at, profiles ( full_name, username )").in("reel_id", reelIds).order("created_at", { ascending: true })
+      ]);
 
       const likeCountMap = {};
       likedReelIds = new Set();
       (likesRows || []).forEach(row => {
         likeCountMap[row.reel_id] = (likeCountMap[row.reel_id] || 0) + 1;
         if (row.user_id === currentUser.id) likedReelIds.add(row.reel_id);
+      });
+
+      savedReelIds = new Set((savedRows || []).map(s => s.reel_id));
+
+      const commentsByReel = {};
+      (commentsRows || []).forEach(c => {
+        if (!commentsByReel[c.reel_id]) commentsByReel[c.reel_id] = [];
+        commentsByReel[c.reel_id].push(c);
       });
 
       container.innerHTML = "";
@@ -2155,12 +2311,14 @@
         const isOwner = reel.user_id === currentUser.id;
         const isFollowing = followingIds.has(reel.user_id);
         const isLiked = likedReelIds.has(reel.id);
+        const isSaved = savedReelIds.has(reel.id);
         const likeCount = likeCountMap[reel.id] || 0;
+        const reelComments = commentsByReel[reel.id] || [];
 
         const stage = document.createElement("article");
         stage.className = "reel-stage";
         stage.innerHTML = `
-          <video src="${reel.video_url}" controls loop playsinline preload="metadata"></video>
+          <video src="${reel.video_url}" loop playsinline preload="metadata"></video>
           <div class="reel-gradient-overlay"></div>
 
           <div class="reel-bottom-left">
@@ -2177,10 +2335,22 @@
               <button class="rail-circle-btn reel-like-btn ${isLiked ? "liked" : ""}" type="button" title="Like">♥</button>
               <span class="rail-count reel-like-count">${likeCount}</span>
             </div>
+
+            <div class="rail-btn-group">
+              <button class="rail-circle-btn reel-comment-btn" type="button" title="Comments">💬</button>
+              <span class="rail-count reel-comment-count">${reelComments.length}</span>
+            </div>
+
+            <div class="rail-btn-group">
+              <button class="rail-circle-btn reel-save-btn ${isSaved ? "saved" : ""}" type="button" title="Save">${isSaved ? "★" : "☆"}</button>
+              <span class="rail-count reel-save-label">${isSaved ? "Saved" : "Save"}</span>
+            </div>
+
             <div class="rail-btn-group">
               <button class="rail-circle-btn reel-share-btn" type="button" title="Share">↗</button>
               <span class="rail-count">Share</span>
             </div>
+
             ${isOwner ? `
               <div class="rail-btn-group">
                 <button class="rail-circle-btn reel-del-btn" type="button" title="Delete">🗑</button>
@@ -2188,10 +2358,28 @@
               </div>
             ` : ""}
           </div>
+
+          <div class="reel-comments-drawer">
+            <div class="reel-comments-head">
+              <span>Comments</span>
+              <button class="reel-close-comments-btn" type="button">✕</button>
+            </div>
+            <div class="reel-comments-list"></div>
+            <div class="comment-form">
+              <input class="reel-comment-input" type="text" placeholder="Add a comment...">
+              <button class="reel-comment-send" type="button">Post</button>
+            </div>
+          </div>
         `;
 
         stage.querySelector(".reel-creator-name").textContent = authorName;
         if (reel.caption) stage.querySelector(".reel-caption-overlay").textContent = reel.caption;
+
+        const videoEl = stage.querySelector("video");
+        videoEl.addEventListener("click", () => {
+          if (videoEl.paused) videoEl.play().catch(() => {});
+          else videoEl.pause();
+        });
 
         const followBtn = stage.querySelector(".reel-inline-follow");
         if (followBtn) followBtn.addEventListener("click", () => toggleFollowUser(reel.user_id, authorName));
@@ -2200,6 +2388,41 @@
         const likeCountEl = stage.querySelector(".reel-like-count");
         likeBtn.addEventListener("click", () => toggleReelLike(reel.id, likeCountEl, likeBtn));
 
+        const drawerEl = stage.querySelector(".reel-comments-drawer");
+        const listEl = stage.querySelector(".reel-comments-list");
+        const commentCountEl = stage.querySelector(".reel-comment-count");
+
+        if (reelComments.length === 0) {
+          listEl.innerHTML = `<p class="empty-message empty-reel-comment" style="padding:10px 0;">No comments yet.</p>`;
+        } else {
+          reelComments.forEach(c => {
+            const row = document.createElement("div");
+            row.className = "comment-item";
+            const author = document.createElement("strong");
+            author.textContent = c.profiles?.full_name || c.profiles?.username || "User";
+            row.appendChild(author);
+            row.appendChild(document.createTextNode(c.content));
+            listEl.appendChild(row);
+          });
+        }
+
+        stage.querySelector(".reel-comment-btn").addEventListener("click", () => {
+          drawerEl.classList.toggle("open");
+        });
+        stage.querySelector(".reel-close-comments-btn").addEventListener("click", () => {
+          drawerEl.classList.remove("open");
+        });
+        stage.querySelector(".reel-comment-send").addEventListener("click", () => {
+          addReelComment(reel.id, drawerEl, commentCountEl);
+        });
+        stage.querySelector(".reel-comment-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") addReelComment(reel.id, drawerEl, commentCountEl);
+        });
+
+        const saveBtn = stage.querySelector(".reel-save-btn");
+        const saveLabelEl = stage.querySelector(".reel-save-label");
+        saveBtn.addEventListener("click", () => toggleReelSave(reel.id, saveLabelEl, saveBtn));
+
         stage.querySelector(".reel-share-btn").addEventListener("click", sharePost);
 
         const delBtn = stage.querySelector(".reel-del-btn");
@@ -2207,6 +2430,8 @@
 
         container.appendChild(stage);
       });
+
+      attachReelScrollObserver();
     }
 
     // REAL-TIME ONLINE PRESENCE & TYPING INDICATORS
@@ -2367,6 +2592,7 @@
     }
 
     async function logoutUser() {
+      pauseAllReels();
       if (messageSubscription) supabaseClient.removeChannel(messageSubscription);
       if (groupMessageSubscription) supabaseClient.removeChannel(groupMessageSubscription);
       if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
