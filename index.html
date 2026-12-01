@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -24,6 +24,60 @@
 
     button {
       cursor: pointer;
+    }
+
+    /* LIQUID BUTTONS */
+    .liquid-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(130, 137, 255, 0.24), rgba(42, 45, 66, 0.72));
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 8px rgba(10, 12, 24, 0.55),
+        0 8px 20px rgba(91, 88, 245, 0.22);
+      color: #ffffff;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    .liquid-btn::before {
+      content: "";
+      position: absolute;
+      top: -45%;
+      left: -15%;
+      width: 130%;
+      height: 75%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      transition: transform 0.35s ease;
+    }
+
+    .liquid-btn:hover {
+      border-color: rgba(165, 171, 255, 0.55);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        inset 0 -3px 8px rgba(10, 12, 24, 0.5),
+        0 10px 24px rgba(119, 117, 255, 0.36);
+    }
+
+    .liquid-btn:hover::before {
+      transform: translateY(4px) scaleX(1.04);
+    }
+
+    .liquid-btn:active {
+      transform: scale(0.93, 0.96);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.45),
+        0 3px 10px rgba(91, 88, 245, 0.25);
+    }
+
+    .liquid-btn.primary {
+      background: linear-gradient(145deg, rgba(145, 151, 255, 0.88), rgba(88, 84, 242, 0.92));
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     /* HEADER */
@@ -360,9 +414,7 @@
     .auth-submit-btn {
       flex: 1;
       padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #7775ff, #5b58f5);
+      border-radius: 14px;
       color: white;
       font-weight: bold;
       font-size: 15px;
@@ -529,9 +581,7 @@
     }
 
     .story-reply-bar button {
-      background: #7775ff;
       color: #fff;
-      border: none;
       border-radius: 20px;
       padding: 9px 14px;
       font-size: 12px;
@@ -689,9 +739,7 @@
 
     .create-post > .create-post-footer button#postBtn,
     .reel-upload-box button {
-      background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
-      border: none;
       padding: 10px 20px;
       border-radius: 20px;
       font-weight: bold;
@@ -893,9 +941,7 @@
     }
 
     .comment-form button {
-      background: #7775ff;
       color: white;
-      border: none;
       border-radius: 20px;
       padding: 8px 14px;
       font-size: 12px;
@@ -1375,9 +1421,7 @@
     }
 
     .chat-btn {
-      background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
-      border: none;
       padding: 8px 13px;
       border-radius: 20px;
       font-size: 12px;
@@ -1622,9 +1666,7 @@
     }
 
     .chat-input-bar .send-btn {
-      background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
-      border: none;
       border-radius: 25px;
       padding: 11px 15px;
       font-weight: bold;
@@ -1689,11 +1731,9 @@
 
     .profile-form button {
       width: 100%;
-      background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
-      border: none;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 14px;
       font-weight: bold;
       margin-top: 8px;
     }
@@ -1847,7 +1887,7 @@
       <span>JChat</span>
     </div>
     <div class="header-actions">
-      <button id="notifBellBtn" class="icon-header-btn" type="button">🔔<span id="notifCountBadge" class="notif-badge" style="display:none;">0</span></button>
+      <button id="notifBellBtn" class="icon-header-btn liquid-btn" type="button">🔔<span id="notifCountBadge" class="notif-badge" style="display:none;">0</span></button>
       <a class="download-app-btn" href="./downloads/jchat.apk" download="JChat.apk">⬇ App</a>
       <button id="logoutHeaderBtn" type="button">Logout</button>
     </div>
@@ -1857,7 +1897,7 @@
   <div id="notifPanel">
     <div class="notif-header">
       <h4>Notifications</h4>
-      <button id="clearNotifsBtn" class="secondary-pill-btn" type="button">Clear</button>
+      <button id="clearNotifsBtn" class="secondary-pill-btn liquid-btn" type="button">Clear</button>
     </div>
     <div id="notifList">
       <p class="empty-message">No notifications yet.</p>
@@ -1906,7 +1946,7 @@
       <div id="storyModalViews" class="story-views-line">👁 0 views</div>
       <div id="storyReplyRow" class="story-reply-bar">
         <input id="storyReplyInput" type="text" placeholder="Reply to story in DM...">
-        <button id="sendStoryReplyBtn" type="button">Send</button>
+        <button id="sendStoryReplyBtn" class="liquid-btn primary" type="button">Send</button>
       </div>
     </div>
   </div>
@@ -1934,7 +1974,7 @@
     </div>
 
     <div class="auth-buttons">
-      <button type="button" id="authSubmitBtn" class="auth-submit-btn">Login</button>
+      <button type="button" id="authSubmitBtn" class="auth-submit-btn liquid-btn primary">Login</button>
     </div>
 
     <p id="authMessage"></p>
@@ -1951,7 +1991,7 @@
           <strong>Add JChat to Home Screen</strong>
           <small id="a2hsHint">Install JChat for faster access and full-screen view.</small>
         </div>
-        <button id="a2hsActionBtn" class="secondary-pill-btn" type="button">Install</button>
+        <button id="a2hsActionBtn" class="secondary-pill-btn liquid-btn" type="button">Install</button>
       </div>
 
       <section id="storiesBar" class="stories">
@@ -1977,18 +2017,18 @@
 
         <div class="create-post-footer">
           <div class="create-tools-left">
-            <label for="postImageInput" class="image-upload-label">📷 Photo</label>
+            <label for="postImageInput" class="image-upload-label liquid-btn">📷 Photo</label>
             <input id="postImageInput" type="file" accept="image/*" style="display:none">
-            <button id="togglePollBuilderBtn" class="image-upload-label" type="button">📊 Poll</button>
+            <button id="togglePollBuilderBtn" class="image-upload-label liquid-btn" type="button">📊 Poll</button>
             <span id="imageFileName"></span>
           </div>
-          <button id="postBtn" type="button">Post</button>
+          <button id="postBtn" class="liquid-btn primary" type="button">Post</button>
         </div>
       </section>
 
       <div class="feed-search-wrap">
         <input id="feedSearchInput" class="feed-search-input" type="text" placeholder="Search posts or #hashtags...">
-        <button id="clearFeedSearchBtn" class="secondary-pill-btn" type="button" style="display:none;">Clear</button>
+        <button id="clearFeedSearchBtn" class="secondary-pill-btn liquid-btn" type="button" style="display:none;">Clear</button>
       </div>
 
       <div class="filter-pills">
@@ -2010,18 +2050,18 @@
           <button id="reelsForYouBtn" class="reels-mode-btn active" type="button">For You</button>
           <button id="reelsFollowingBtn" class="reels-mode-btn" type="button">Following</button>
         </div>
-        <button id="toggleReelUploaderBtn" class="secondary-pill-btn" type="button">+ Upload Reel</button>
+        <button id="toggleReelUploaderBtn" class="secondary-pill-btn liquid-btn" type="button">+ Upload Reel</button>
       </div>
 
       <section id="reelUploadBox" class="reel-upload-box">
         <h4>Create a Short Reel</h4>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
-            <label for="reelVideoInput" class="image-upload-label">🎬 Choose Video</label>
+            <label for="reelVideoInput" class="image-upload-label liquid-btn">🎬 Choose Video</label>
             <input id="reelVideoInput" type="file" accept="video/*" style="display:none">
             <span id="reelFileName"></span>
           </div>
-          <button id="uploadReelBtn" type="button">Publish Reel</button>
+          <button id="uploadReelBtn" class="liquid-btn primary" type="button">Publish Reel</button>
         </div>
         <input id="reelCaptionInput" type="text" placeholder="Write a caption or #hashtags...">
       </section>
@@ -2039,14 +2079,14 @@
             <h3>Chats</h3>
             <p class="chat-subtitle">Direct messages, voice notes, photos, calls & groups.</p>
           </div>
-          <button id="toggleGroupCreatorBtn" class="secondary-pill-btn" type="button">+ New Group</button>
+          <button id="toggleGroupCreatorBtn" class="secondary-pill-btn liquid-btn" type="button">+ New Group</button>
         </div>
 
         <div id="groupCreatorBox" class="group-creator-box">
           <input id="newGroupNameInput" type="text" placeholder="Group name (e.g. JChat Squad)">
           <p style="font-size: 12px; color: #aaa; margin-bottom: 6px;">Select members to add:</p>
           <div id="groupMemberChips" class="member-chip-list"></div>
-          <button id="createGroupSubmitBtn" class="chat-btn" type="button">Create Group</button>
+          <button id="createGroupSubmitBtn" class="chat-btn liquid-btn primary" type="button">Create Group</button>
         </div>
 
         <input id="chatSearchInput" class="chat-search-input" type="text" placeholder="Search people or groups...">
@@ -2069,7 +2109,7 @@
 
       <div id="chatRoom" class="section-card">
         <div class="chat-header">
-          <button id="backFromChatBtn" class="back-btn" type="button">← Back</button>
+          <button id="backFromChatBtn" class="back-btn liquid-btn" type="button">← Back</button>
           <div class="avatar-wrap">
             <img id="chatPartnerAvatar" class="chat-partner-avatar" src="https://i.pravatar.cc/100" alt="Partner">
             <span id="chatHeaderOnlineDot" class="online-dot"></span>
@@ -2079,7 +2119,7 @@
             <small id="chatPartnerHandle">@username</small>
             <small id="chatTypingStatus" class="typing-status" style="display:none;">typing...</small>
           </div>
-          <button id="startCallRoomBtn" class="call-room-btn" type="button" title="Start Video/Voice Call">📹 Call</button>
+          <button id="startCallRoomBtn" class="call-room-btn liquid-btn" type="button" title="Start Video/Voice Call">📹 Call</button>
         </div>
 
         <div class="chat-room-toolbar">
@@ -2093,16 +2133,16 @@
 
         <div id="voiceRecordingBar" class="voice-status-bar">
           <span id="voiceTimerText">Recording voice note...</span>
-          <button id="stopVoiceBtn" class="secondary-pill-btn" type="button">Stop & Send</button>
+          <button id="stopVoiceBtn" class="secondary-pill-btn liquid-btn" type="button">Stop & Send</button>
         </div>
 
         <div class="chat-input-bar">
-          <button id="voiceRecordBtn" class="chat-icon-btn" type="button" title="Record Voice Note">🎤</button>
-          <button id="chatPhotoBtn" class="chat-icon-btn" type="button" title="Send Photo">📷</button>
+          <button id="voiceRecordBtn" class="chat-icon-btn liquid-btn" type="button" title="Record Voice Note">🎤</button>
+          <button id="chatPhotoBtn" class="chat-icon-btn liquid-btn" type="button" title="Send Photo">📷</button>
           <input id="chatPhotoFileInput" type="file" accept="image/*" style="display:none;">
           <input id="audioFileFallbackInput" type="file" accept="audio/*" style="display:none;">
           <input id="chatMessageInput" type="text" placeholder="Write a message...">
-          <button id="sendChatMsgBtn" class="send-btn" type="button">Send</button>
+          <button id="sendChatMsgBtn" class="send-btn liquid-btn primary" type="button">Send</button>
         </div>
       </div>
     </div>
@@ -2122,7 +2162,7 @@
         <div class="profile-header">
           <img id="profileAvatar" src="https://i.pravatar.cc/150?img=12" alt="Profile">
           <div>
-            <label for="avatarFileInput" class="avatar-upload-btn">Change Profile Photo</label>
+            <label for="avatarFileInput" class="avatar-upload-btn liquid-btn">Change Profile Photo</label>
             <input id="avatarFileInput" type="file" accept="image/*" style="display:none">
           </div>
           <h2 id="profileDisplayName">Loading...</h2>
@@ -2147,7 +2187,7 @@
           <label style="font-size: 12px; color: #aaa;">Featured Link (Optional)</label>
           <input id="editBioLink" type="url" placeholder="https://example.com/your-link">
 
-          <button id="saveProfileBtn" type="button">Save Profile</button>
+          <button id="saveProfileBtn" class="liquid-btn primary" type="button">Save Profile</button>
         </div>
 
         <div class="settings-box">
@@ -2679,7 +2719,7 @@
       const isFollowing = followingIds.has(userId);
       actionsEl.innerHTML = `
         <button id="pubFollowBtn" class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>
-        <button id="pubMsgBtn" class="chat-btn" type="button">Message</button>
+        <button id="pubMsgBtn" class="chat-btn liquid-btn primary" type="button">Message</button>
       `;
 
       document.getElementById("pubFollowBtn").addEventListener("click", async () => {
@@ -3053,7 +3093,7 @@
             <div class="reel-comments-list"></div>
             <div class="comment-form">
               <input class="reel-comment-input" type="text" placeholder="Add a comment...">
-              <button class="reel-comment-send" type="button">Post</button>
+              <button class="reel-comment-send liquid-btn primary" type="button">Post</button>
             </div>
           </div>
         `;
@@ -3154,7 +3194,7 @@
           <div class="saved-reel-meta">
             <strong></strong>
             <p></p>
-            <button class="secondary-pill-btn unsave-card-btn" type="button" style="width:100%;">Remove</button>
+            <button class="secondary-pill-btn liquid-btn unsave-card-btn" type="button" style="width:100%;">Remove</button>
           </div>
         `;
         card.querySelector("strong").textContent = creator;
@@ -3789,7 +3829,7 @@
             <div id="comments-list-${targetElementId}-${post.id}"></div>
             <div class="comment-form">
               <input id="comment-input-${targetElementId}-${post.id}" type="text" placeholder="Write a comment...">
-              <button class="comment-send-btn" type="button">Send</button>
+              <button class="comment-send-btn liquid-btn primary" type="button">Send</button>
             </div>
           </div>
         `;
@@ -4102,7 +4142,7 @@
           </div>
           <div class="chat-row-right">
             ${gUnread > 0 ? `<span class="unread-badge">${gUnread}</span>` : ""}
-            <button class="chat-btn" type="button">Open</button>
+            <button class="chat-btn liquid-btn primary" type="button">Open</button>
           </div>
         `;
         div.querySelector(".g-name").textContent = group.name;
@@ -4257,7 +4297,7 @@
           ${timeText ? `<span class="chat-time-badge">${timeText}</span>` : ""}
           ${unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : ""}
           <button class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>
-          <button class="chat-btn" type="button">${previewText ? "Open" : "Message"}</button>
+          <button class="chat-btn liquid-btn primary" type="button">${previewText ? "Open" : "Message"}</button>
         </div>
       `;
 
