@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -108,6 +108,32 @@
       font-weight: bold;
     }
 
+    /* HOME SCREEN INSTALL PROMPT BANNER */
+    .a2hs-banner {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1d2034, #151724);
+      border: 1px solid #353a5c;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin: 10px 10px 0;
+    }
+
+    .a2hs-banner strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .a2hs-banner small {
+      display: block;
+      font-size: 11px;
+      color: #b5b8c8;
+      margin-top: 2px;
+    }
+
     /* NOTIFICATIONS DRAWER */
     #notifPanel {
       display: none;
@@ -203,8 +229,25 @@
     .pub-profile-bio {
       color: #c2c5d6;
       font-size: 13px;
-      margin: 8px 0 12px;
+      margin: 8px 0 8px;
       line-height: 1.4;
+    }
+
+    .featured-link-pill {
+      display: inline-block;
+      color: #8289ff;
+      background: rgba(119, 117, 255, 0.14);
+      border: 1px solid rgba(119, 117, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 8px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pub-profile-actions {
@@ -373,7 +416,7 @@
     .stories {
       display: flex;
       gap: 14px;
-      padding: 16px;
+      padding: 14px 16px;
       overflow-x: auto;
       align-items: flex-start;
     }
@@ -407,7 +450,7 @@
       text-overflow: ellipsis;
     }
 
-    /* STORY MODAL */
+    /* STORY MODAL + REPLY + VIEW COUNTER */
     #storyModal {
       display: none;
       position: fixed;
@@ -426,7 +469,7 @@
       max-width: 420px;
       width: 100%;
       overflow: hidden;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
     }
 
     .story-card-header {
@@ -451,15 +494,48 @@
 
     .story-card img.story-photo {
       width: 100%;
-      max-height: 420px;
+      max-height: 380px;
       object-fit: cover;
       display: block;
     }
 
     .story-caption {
-      padding: 12px 15px 0;
+      padding: 12px 15px 4px;
       font-size: 14px;
       line-height: 1.4;
+    }
+
+    .story-views-line {
+      padding: 0 15px 8px;
+      font-size: 12px;
+      color: #9ca0b5;
+    }
+
+    .story-reply-bar {
+      display: flex;
+      gap: 8px;
+      padding: 4px 15px 0;
+    }
+
+    .story-reply-bar input {
+      flex: 1;
+      background: #23252f;
+      border: none;
+      border-radius: 20px;
+      padding: 9px 14px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .story-reply-bar button {
+      background: #7775ff;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .close-story-btn {
@@ -472,11 +548,29 @@
       font-size: 16px;
     }
 
-    /* FEED FILTER BAR */
+    /* FEED SEARCH & FILTER BAR */
+    .feed-search-wrap {
+      padding: 0 10px 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .feed-search-input {
+      flex: 1;
+      background: #181920;
+      border: 1px solid #282a36;
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
     .filter-pills {
       display: flex;
       gap: 8px;
-      padding: 0 12px 6px;
+      padding: 0 12px 8px;
       overflow-x: auto;
     }
 
@@ -495,6 +589,12 @@
       background: #7775ff;
       color: white;
       border-color: #7775ff;
+    }
+
+    .hashtag-token {
+      color: #8289ff;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* CREATE POST & POLL BUILDER */
@@ -611,6 +711,27 @@
       overflow: hidden;
     }
 
+    .post-badge-strip {
+      background: #13141b;
+      padding: 6px 15px;
+      font-size: 11px;
+      color: #9ca0b5;
+      border-bottom: 1px solid #222430;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .repost-quote-box {
+      margin: 0 15px 12px;
+      padding: 10px 12px;
+      background: #121318;
+      border-left: 3px solid #8289ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #c8ceff;
+    }
+
     .post-header {
       display: flex;
       justify-content: space-between;
@@ -637,13 +758,21 @@
       margin-top: 3px;
     }
 
-    .delete-post-btn {
+    .pin-post-btn, .delete-post-btn {
       background: none;
       border: none;
-      color: #ff6b6b;
-      font-size: 13px;
-      padding: 6px 10px;
+      font-size: 12px;
+      padding: 6px 8px;
       border-radius: 8px;
+    }
+
+    .pin-post-btn {
+      color: #8289ff;
+      font-weight: bold;
+    }
+
+    .delete-post-btn {
+      color: #ff6b6b;
     }
 
     .post-text {
@@ -719,7 +848,7 @@
       background: none;
       border: none;
       color: #ccc;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .post-actions button.liked {
@@ -1024,7 +1153,7 @@
       font-size: 12px;
     }
 
-    /* CHATS, GROUPS, FOLLOW BUTTONS & ONLINE STATUS */
+    /* CHATS, GROUPS, MEDIA FILTER & MUTE */
     .section-card {
       background: #181920;
       border: 1px solid #242632;
@@ -1061,6 +1190,12 @@
       font-size: 12px;
       font-weight: bold;
       white-space: nowrap;
+    }
+
+    .secondary-pill-btn.active {
+      background: #7775ff;
+      color: #fff;
+      border-color: #7775ff;
     }
 
     .chat-search-input {
@@ -1256,24 +1391,25 @@
     .chat-header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
+      gap: 8px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #262834;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .back-btn {
       background: #23252f;
       color: white;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 12px;
       font-weight: bold;
     }
 
     .chat-partner-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #7775ff;
@@ -1281,18 +1417,25 @@
 
     .chat-partner-meta {
       flex: 1;
-      min-width: 0;
+      min-width: 110px;
     }
 
     .chat-partner-meta strong {
       display: block;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .chat-partner-meta small {
       color: #8289ff;
-      font-size: 12px;
+      font-size: 11px;
       display: block;
+    }
+
+    .chat-room-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .call-room-btn {
@@ -1300,7 +1443,7 @@
       color: #5eead4;
       border: 1px solid #2d5c4d;
       border-radius: 20px;
-      padding: 7px 12px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: bold;
       white-space: nowrap;
@@ -1312,7 +1455,7 @@
     }
 
     .chat-messages {
-      height: 330px;
+      height: 310px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1501,6 +1644,13 @@
       border: 3px solid #7775ff;
       margin-bottom: 10px;
       object-fit: cover;
+    }
+
+    .profile-bio-display {
+      color: #c2c5d6;
+      font-size: 13px;
+      margin-top: 6px;
+      line-height: 1.4;
     }
 
     .profile-stats {
@@ -1725,6 +1875,7 @@
         <h3 id="pubProfileName">User</h3>
         <p id="pubProfileHandle" style="color:#8289ff; font-size:13px; margin-top:2px;">@username</p>
         <p id="pubProfileBio" class="pub-profile-bio"></p>
+        <a id="pubProfileLink" class="featured-link-pill" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
         <div class="profile-stats">
           <span><strong id="pubPostsCount">0</strong> Posts</span>
           <span><strong id="pubFollowersCount">0</strong> Followers</span>
@@ -1752,6 +1903,11 @@
       </div>
       <img id="storyModalImage" class="story-photo" src="" alt="Story photo">
       <p id="storyModalCaption" class="story-caption"></p>
+      <div id="storyModalViews" class="story-views-line">👁 0 views</div>
+      <div id="storyReplyRow" class="story-reply-bar">
+        <input id="storyReplyInput" type="text" placeholder="Reply to story in DM...">
+        <button id="sendStoryReplyBtn" type="button">Send</button>
+      </div>
     </div>
   </div>
 
@@ -1790,6 +1946,14 @@
 
     <!-- 1. HOME TAB -->
     <div id="homeTab" class="tab-view active">
+      <div id="a2hsBanner" class="a2hs-banner">
+        <div>
+          <strong>Add JChat to Home Screen</strong>
+          <small id="a2hsHint">Install JChat for faster access and full-screen view.</small>
+        </div>
+        <button id="a2hsActionBtn" class="secondary-pill-btn" type="button">Install</button>
+      </div>
+
       <section id="storiesBar" class="stories">
         <div class="story add-story" id="addStoryBtn">
           <img id="addStoryAvatar" src="https://i.pravatar.cc/100?img=12" alt="Add Story">
@@ -1801,7 +1965,7 @@
       <section class="create-post">
         <div class="post-input">
           <img id="createPostAvatar" src="https://i.pravatar.cc/100?img=12" alt="Avatar">
-          <input id="postInput" type="text" placeholder="What's on your mind or ask a poll question?">
+          <input id="postInput" type="text" placeholder="What's on your mind? Use #hashtags or ask a poll...">
         </div>
 
         <div id="pollBuilderBox" class="poll-builder-box">
@@ -1821,6 +1985,11 @@
           <button id="postBtn" type="button">Post</button>
         </div>
       </section>
+
+      <div class="feed-search-wrap">
+        <input id="feedSearchInput" class="feed-search-input" type="text" placeholder="Search posts or #hashtags...">
+        <button id="clearFeedSearchBtn" class="secondary-pill-btn" type="button" style="display:none;">Clear</button>
+      </div>
 
       <div class="filter-pills">
         <button class="filter-pill active" data-filter="all" type="button">All Posts</button>
@@ -1913,6 +2082,13 @@
           <button id="startCallRoomBtn" class="call-room-btn" type="button" title="Start Video/Voice Call">📹 Call</button>
         </div>
 
+        <div class="chat-room-toolbar">
+          <button id="mediaFilterAllBtn" class="secondary-pill-btn active" type="button">All</button>
+          <button id="mediaFilterPhotosBtn" class="secondary-pill-btn" type="button">📷 Photos</button>
+          <button id="mediaFilterVoiceBtn" class="secondary-pill-btn" type="button">🎤 Voice</button>
+          <button id="muteGroupRoomBtn" class="secondary-pill-btn" type="button" style="display:none;">🔔 Mute Group</button>
+        </div>
+
         <div id="chatMessages" class="chat-messages"></div>
 
         <div id="voiceRecordingBar" class="voice-status-bar">
@@ -1951,6 +2127,8 @@
           </div>
           <h2 id="profileDisplayName">Loading...</h2>
           <p id="profileDisplayUsername" style="color: #8289ff; font-size: 14px; margin-top: 4px;">@username</p>
+          <p id="profileBioDisplay" class="profile-bio-display"></p>
+          <a id="profileFeaturedLinkDisplay" class="featured-link-pill" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
           <div class="profile-stats">
             <span><strong id="profilePostsCount">0</strong> Posts</span>
             <span><strong id="profileFollowersCount">0</strong> Followers</span>
@@ -1965,6 +2143,9 @@
 
           <label style="font-size: 12px; color: #aaa;">Bio</label>
           <textarea id="editBio" rows="2" placeholder="Write a short bio..."></textarea>
+
+          <label style="font-size: 12px; color: #aaa;">Featured Link (Optional)</label>
+          <input id="editBioLink" type="url" placeholder="https://example.com/your-link">
 
           <button id="saveProfileBtn" type="button">Save Profile</button>
         </div>
@@ -2021,10 +2202,15 @@
     let currentProfile = null;
     let activeChatPartner = null;
     let activeGroup = null;
+    let currentChatMessagesCache = [];
+    let chatMediaFilter = "all";
+    let mutedGroupIds = new Set(JSON.parse(localStorage.getItem("jchat_muted_groups") || "[]"));
+
     let allUsersCache = [];
     let groupsCache = [];
     let allMessagesCache = [];
     let storiesCache = [];
+    let activeStoryIndex = null;
     let likedReelIds = new Set();
     let savedReelIds = new Set();
     let followingIds = new Set();
@@ -2035,6 +2221,7 @@
     let onlineUserIds = new Set();
     let selectedGroupMemberIds = new Set();
     let currentFeedFilter = "all";
+    let feedSearchQuery = "";
     let reelsFeedMode = "foryou";
     let messageSubscription = null;
     let groupMessageSubscription = null;
@@ -2043,12 +2230,52 @@
     let typingTimeout = null;
     let remoteTypingTimeout = null;
     let authMode = "login";
+    let deferredInstallPrompt = null;
     const renderedMessageIds = new Set();
 
     let mediaRecorder = null;
     let audioChunks = [];
     let voiceTimerInterval = null;
     let voiceSeconds = 0;
+
+    // HOME SCREEN INSTALL PROMPT
+    function initHomeScreenInstallBanner() {
+      const banner = document.getElementById("a2hsBanner");
+      const btn = document.getElementById("a2hsActionBtn");
+      const hint = document.getElementById("a2hsHint");
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+      if (!banner || isStandalone) return;
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        hint.textContent = "Tap Share in Safari, then tap 'Add to Home Screen'.";
+        btn.textContent = "Got it";
+        btn.addEventListener("click", () => { banner.style.display = "none"; });
+        banner.style.display = "flex";
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        hint.textContent = "Install JChat directly on your device home screen.";
+        btn.textContent = "Install";
+        banner.style.display = "flex";
+      });
+
+      if (!isIos) {
+        btn.addEventListener("click", async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            banner.style.display = "none";
+          } else {
+            alert("Use your browser menu (⋮) and select 'Add to Home screen' or 'Install app'.");
+          }
+        });
+      }
+    }
+    initHomeScreenInstallBanner();
 
     // NOTIFICATION & SOUND PREFERENCES
     let pushEnabled = localStorage.getItem("jchat_push_enabled") !== "false";
@@ -2123,6 +2350,13 @@
 
     function getAvatarUrl(userId, customAvatarUrl) {
       return customAvatarUrl || `https://i.pravatar.cc/100?u=${userId}`;
+    }
+
+    function sanitizeUrl(rawUrl) {
+      if (!rawUrl) return "";
+      const trimmed = rawUrl.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
     }
 
     function addNotification(text) {
@@ -2226,6 +2460,19 @@
       document.getElementById("pollBuilderBox").classList.toggle("open");
     });
 
+    document.getElementById("feedSearchInput").addEventListener("input", (e) => {
+      feedSearchQuery = e.target.value.trim();
+      document.getElementById("clearFeedSearchBtn").style.display = feedSearchQuery ? "inline-block" : "none";
+      loadPosts();
+    });
+
+    document.getElementById("clearFeedSearchBtn").addEventListener("click", () => {
+      feedSearchQuery = "";
+      document.getElementById("feedSearchInput").value = "";
+      document.getElementById("clearFeedSearchBtn").style.display = "none";
+      loadPosts();
+    });
+
     document.querySelectorAll(".filter-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
@@ -2271,6 +2518,11 @@
     document.getElementById("stopVoiceBtn").addEventListener("click", stopVoiceRecordingAndSend);
     document.getElementById("audioFileFallbackInput").addEventListener("change", uploadAudioFileNote);
 
+    document.getElementById("mediaFilterAllBtn").addEventListener("click", () => setChatMediaFilter("all"));
+    document.getElementById("mediaFilterPhotosBtn").addEventListener("click", () => setChatMediaFilter("photos"));
+    document.getElementById("mediaFilterVoiceBtn").addEventListener("click", () => setChatMediaFilter("voice"));
+    document.getElementById("muteGroupRoomBtn").addEventListener("click", toggleActiveGroupMute);
+
     const chatPhotoBtn = document.getElementById("chatPhotoBtn");
     const chatPhotoInput = document.getElementById("chatPhotoFileInput");
     if (chatPhotoBtn && chatPhotoInput) {
@@ -2282,6 +2534,11 @@
       if (e.target.id === "storyModal") closeStoryModal();
     });
     document.getElementById("closeStoryBtn").addEventListener("click", closeStoryModal);
+    document.getElementById("sendStoryReplyBtn").addEventListener("click", replyToActiveStory);
+    document.getElementById("storyReplyInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") replyToActiveStory();
+    });
+
     document.getElementById("postImageInput").addEventListener("change", showSelectedFileName);
     document.getElementById("postBtn").addEventListener("click", createPost);
     document.getElementById("backFromChatBtn").addEventListener("click", closeChatRoom);
@@ -2405,6 +2662,16 @@
       document.getElementById("pubProfileName").textContent = displayName;
       document.getElementById("pubProfileHandle").textContent = "@" + (profile?.username || "user");
       document.getElementById("pubProfileBio").textContent = profile?.bio || "No bio yet.";
+
+      const linkEl = document.getElementById("pubProfileLink");
+      if (profile?.bio_link) {
+        linkEl.href = sanitizeUrl(profile.bio_link);
+        linkEl.textContent = "🔗 " + profile.bio_link;
+        linkEl.style.display = "inline-block";
+      } else {
+        linkEl.style.display = "none";
+      }
+
       document.getElementById("pubFollowersCount").textContent = followersCnt || 0;
       document.getElementById("pubFollowingCount").textContent = followingCnt || 0;
 
@@ -2432,7 +2699,7 @@
         .eq("user_id", userId);
       document.getElementById("pubPostsCount").textContent = postsCnt || 0;
 
-      await loadPosts(userId, "pubProfilePosts");
+      await loadPosts(userId, "pubProfilePosts", profile?.pinned_post_id || null);
     }
 
     // FOLLOW SYSTEM
@@ -2492,7 +2759,7 @@
       }
     }
 
-    // REELS SYSTEM (TIKTOK SNAP + AUTO-PAUSE + COMMENTS + SAVE + FOLLOWING FILTER)
+    // REELS SYSTEM
     function attachReelScrollObserver() {
       if (reelObserver) reelObserver.disconnect();
       const feedEl = document.getElementById("reelsFeed");
@@ -3088,7 +3355,7 @@
       }
     }
 
-    // STORIES
+    // STORIES + VIEW COUNTER + DM REPLY
     async function uploadStory() {
       const fileInput = document.getElementById("storyFileInput");
       const file = fileInput.files[0];
@@ -3172,27 +3439,90 @@
 
     bindStoryBarEvents();
 
-    function openStoryModal(index) {
+    async function openStoryModal(index) {
       const story = storiesCache[index];
       if (!story) return;
+      activeStoryIndex = index;
+
       const author = story.profiles?.full_name || story.profiles?.username || "JChat User";
       document.getElementById("storyModalAvatar").src = getAvatarUrl(story.user_id, story.profiles?.avatar_url);
       document.getElementById("storyModalAuthor").textContent = author;
       document.getElementById("storyModalTime").textContent = new Date(story.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       document.getElementById("storyModalImage").src = story.image_url;
       document.getElementById("storyModalCaption").textContent = story.caption || "";
+      document.getElementById("storyReplyRow").style.display = story.user_id === currentUser.id ? "none" : "flex";
       document.getElementById("storyModal").style.display = "flex";
+
+      if (currentUser) {
+        await supabaseClient
+          .from("story_views")
+          .upsert({ story_id: story.id, viewer_id: currentUser.id }, { onConflict: "story_id,viewer_id" });
+      }
+
+      const { count } = await supabaseClient
+        .from("story_views")
+        .select("*", { count: "exact", head: true })
+        .eq("story_id", story.id);
+
+      document.getElementById("storyModalViews").textContent = `👁 ${count || 1} view${(count || 1) === 1 ? "" : "s"}`;
+    }
+
+    async function replyToActiveStory() {
+      const story = storiesCache[activeStoryIndex];
+      const input = document.getElementById("storyReplyInput");
+      const text = (input.value || "").trim();
+      if (!story || !text || story.user_id === currentUser.id) return;
+
+      const { error } = await supabaseClient.from("messages").insert({
+        sender_id: currentUser.id,
+        receiver_id: story.user_id,
+        content: `Replied to story: "${text}"`
+      });
+
+      if (error) {
+        alert("Could not send reply: " + error.message);
+        return;
+      }
+
+      input.value = "";
+      addNotification(`Replied to ${story.profiles?.full_name || "creator"}'s story`);
+      alert("Story reply sent to DM!");
     }
 
     function closeStoryModal() {
+      activeStoryIndex = null;
       document.getElementById("storyModal").style.display = "none";
     }
 
-    // POSTS, POLLS & FEED
+    // POSTS, POLLS, REPOSTS, PINNING & HASHTAG SEARCH
     function showSelectedFileName() {
       const fileInput = document.getElementById("postImageInput");
       const label = document.getElementById("imageFileName");
       label.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : "";
+    }
+
+    function renderFormattedPostText(containerEl, text) {
+      containerEl.innerHTML = "";
+      const parts = text.split(/(#[A-Za-z0-9_]+)/g);
+      parts.forEach(part => {
+        if (/^#[A-Za-z0-9_]+$/.test(part)) {
+          const span = document.createElement("span");
+          span.className = "hashtag-token";
+          span.textContent = part;
+          span.addEventListener("click", () => {
+            feedSearchQuery = part;
+            const searchInput = document.getElementById("feedSearchInput");
+            if (searchInput) searchInput.value = part;
+            const clearBtn = document.getElementById("clearFeedSearchBtn");
+            if (clearBtn) clearBtn.style.display = "inline-block";
+            switchTab("home");
+            loadPosts();
+          });
+          containerEl.appendChild(span);
+        } else {
+          containerEl.appendChild(document.createTextNode(part));
+        }
+      });
     }
 
     async function createPost() {
@@ -3261,6 +3591,48 @@
       loadPosts();
     }
 
+    async function repostPostToFeed(post, originalAuthor) {
+      if (!currentUser || !post) return;
+      const note = prompt("Add an optional note for your repost:") || "";
+
+      const { error } = await supabaseClient.from("posts").insert({
+        user_id: currentUser.id,
+        content: note.trim(),
+        image_url: post.image_url || null,
+        poll_options: post.poll_options || null,
+        reposted_from: {
+          author_name: originalAuthor,
+          original_content: post.content || ""
+        }
+      });
+
+      if (error) {
+        alert("Could not repost: " + error.message);
+        return;
+      }
+
+      addNotification(`Reposted ${originalAuthor}'s post`);
+      loadPosts();
+    }
+
+    async function togglePinMyPost(postId) {
+      if (!currentUser || !currentProfile) return;
+      const nextPinId = currentProfile.pinned_post_id === postId ? null : postId;
+
+      const { error } = await supabaseClient
+        .from("profiles")
+        .update({ pinned_post_id: nextPinId })
+        .eq("id", currentUser.id);
+
+      if (error) {
+        alert("Could not update pinned post: " + error.message);
+        return;
+      }
+
+      currentProfile.pinned_post_id = nextPinId;
+      loadPosts(currentUser.id, "myPostsFeed", nextPinId);
+    }
+
     async function voteOnPoll(postId, optionIndex, targetElementId) {
       if (!currentUser) return;
       const { error } = await supabaseClient
@@ -3276,11 +3648,10 @@
       }
 
       if (targetElementId === "pubProfilePosts") {
-        // Reload public profile posts cleanly
         const { data: postRow } = await supabaseClient.from("posts").select("user_id").eq("id", postId).single();
         if (postRow) loadPosts(postRow.user_id, "pubProfilePosts");
       } else if (targetElementId === "myPostsFeed") {
-        loadPosts(currentUser.id, "myPostsFeed");
+        loadPosts(currentUser.id, "myPostsFeed", currentProfile?.pinned_post_id || null);
       } else {
         loadPosts();
       }
@@ -3295,16 +3666,16 @@
       }
       loadPosts();
       if (document.getElementById("profileTab").classList.contains("active")) {
-        loadPosts(currentUser.id, "myPostsFeed");
+        loadPosts(currentUser.id, "myPostsFeed", currentProfile?.pinned_post_id || null);
       }
     }
 
-    async function loadPosts(filterUserId = null, targetElementId = "feed") {
+    async function loadPosts(filterUserId = null, targetElementId = "feed", pinnedPostId = null) {
       const feed = document.getElementById(targetElementId);
       let query = supabaseClient
         .from("posts")
         .select(`
-          id, content, image_url, poll_options, created_at, user_id,
+          id, content, image_url, poll_options, reposted_from, created_at, user_id,
           profiles ( full_name, username, avatar_url ),
           likes ( user_id ),
           comments ( id, content, created_at, profiles ( full_name, username ) ),
@@ -3327,13 +3698,27 @@
         }
       }
 
-      const { data: posts, error } = await query;
+      let { data: posts, error } = await query;
       if (error) {
         feed.innerHTML = `<p class="empty-message">Error loading posts: ${error.message}</p>`;
         return;
       }
+
+      if (targetElementId === "feed" && feedSearchQuery) {
+        const q = feedSearchQuery.toLowerCase();
+        posts = (posts || []).filter(p =>
+          (p.content || "").toLowerCase().includes(q) ||
+          (p.profiles?.full_name || "").toLowerCase().includes(q) ||
+          (p.reposted_from?.author_name || "").toLowerCase().includes(q)
+        );
+      }
+
+      if (pinnedPostId && Array.isArray(posts)) {
+        posts.sort((a, b) => (a.id === pinnedPostId ? -1 : b.id === pinnedPostId ? 1 : 0));
+      }
+
       if (!posts || posts.length === 0) {
-        feed.innerHTML = `<p class="empty-message">No posts yet.</p>`;
+        feed.innerHTML = `<p class="empty-message">No matching posts yet.</p>`;
         return;
       }
 
@@ -3349,10 +3734,22 @@
         const isLikedByMe = likesList.some(l => l.user_id === currentUser.id);
         const isOwner = post.user_id === currentUser.id;
         const isFollowing = followingIds.has(post.user_id);
+        const isPinned = pinnedPostId && post.id === pinnedPostId;
 
         const article = document.createElement("article");
         article.className = "post";
+
+        let badgeHtml = "";
+        if (isPinned || post.reposted_from) {
+          badgeHtml = `
+            <div class="post-badge-strip">
+              <span>${isPinned ? "📌 Pinned Post" : `🔁 Reposted from ${post.reposted_from?.author_name || "creator"}`}</span>
+            </div>
+          `;
+        }
+
         article.innerHTML = `
+          ${badgeHtml}
           <div class="post-header">
             <div class="post-header-left">
               <img class="clickable-user" src="${avatarSrc}" alt="Avatar">
@@ -3363,10 +3760,12 @@
             </div>
             <div style="display:flex; gap:6px; align-items:center;">
               ${!isOwner ? `<button class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>` : ""}
+              ${isOwner && targetElementId === "myPostsFeed" ? `<button class="pin-post-btn" type="button">${isPinned ? "Unpin" : "📌 Pin"}</button>` : ""}
               ${isOwner ? `<button class="delete-post-btn" type="button">🗑 Delete</button>` : ""}
             </div>
           </div>
           ${post.content ? `<p class="post-text"></p>` : ""}
+          ${post.reposted_from?.original_content ? `<div class="repost-quote-box"></div>` : ""}
           ${pollOptions.length >= 2 ? `<div class="post-poll-box"></div>` : ""}
           ${post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post photo">` : ""}
           <div class="post-actions">
@@ -3376,6 +3775,7 @@
             <button class="comment-toggle-btn" type="button">
               💬 ${commentsList.length} Comment${commentsList.length === 1 ? '' : 's'}
             </button>
+            <button class="repost-btn" type="button">🔁 Repost</button>
             <button class="share-post-btn" type="button">↗ Share</button>
           </div>
           <div id="comments-${targetElementId}-${post.id}" class="comments-box">
@@ -3392,7 +3792,10 @@
         authorEl.addEventListener("click", () => openPublicProfile(post.user_id));
         article.querySelector(".post-header-left img").addEventListener("click", () => openPublicProfile(post.user_id));
 
-        if (post.content) article.querySelector(".post-text").textContent = post.content;
+        if (post.content) renderFormattedPostText(article.querySelector(".post-text"), post.content);
+        if (post.reposted_from?.original_content) {
+          article.querySelector(".repost-quote-box").textContent = post.reposted_from.original_content;
+        }
 
         if (pollOptions.length >= 2) {
           const pollBox = article.querySelector(".post-poll-box");
@@ -3425,6 +3828,9 @@
         const followBtn = article.querySelector(".follow-btn");
         if (followBtn) followBtn.addEventListener("click", () => toggleFollowUser(post.user_id, authorName));
 
+        const pinBtn = article.querySelector(".pin-post-btn");
+        if (pinBtn) pinBtn.addEventListener("click", () => togglePinMyPost(post.id));
+
         const deleteBtn = article.querySelector(".delete-post-btn");
         if (deleteBtn) deleteBtn.addEventListener("click", () => deletePost(post.id));
 
@@ -3433,6 +3839,7 @@
           const box = document.getElementById(`comments-${targetElementId}-${post.id}`);
           box.style.display = box.style.display === "block" ? "none" : "block";
         });
+        article.querySelector(".repost-btn").addEventListener("click", () => repostPostToFeed(post, authorName));
         article.querySelector(".share-post-btn").addEventListener("click", sharePost);
         article.querySelector(".comment-send-btn").addEventListener("click", () => addComment(post.id, targetElementId));
 
@@ -3496,8 +3903,20 @@
       syncAvatarsAcrossUI();
       document.getElementById("profileDisplayName").textContent = currentProfile.full_name || "JChat User";
       document.getElementById("profileDisplayUsername").textContent = "@" + (currentProfile.username || "user");
+      document.getElementById("profileBioDisplay").textContent = currentProfile.bio || "";
+
+      const linkDisplay = document.getElementById("profileFeaturedLinkDisplay");
+      if (currentProfile.bio_link) {
+        linkDisplay.href = sanitizeUrl(currentProfile.bio_link);
+        linkDisplay.textContent = "🔗 " + currentProfile.bio_link;
+        linkDisplay.style.display = "inline-block";
+      } else {
+        linkDisplay.style.display = "none";
+      }
+
       document.getElementById("editFullName").value = currentProfile.full_name || "";
       document.getElementById("editBio").value = currentProfile.bio || "";
+      document.getElementById("editBioLink").value = currentProfile.bio_link || "";
       document.getElementById("profileFollowersCount").textContent = followerCount;
       document.getElementById("profileFollowingCount").textContent = followingIds.size;
       document.getElementById("profileGroupsCount").textContent = groupsCache.length;
@@ -3508,7 +3927,7 @@
         .eq("user_id", currentUser.id);
       document.getElementById("profilePostsCount").textContent = count || 0;
 
-      loadPosts(currentUser.id, "myPostsFeed");
+      loadPosts(currentUser.id, "myPostsFeed", currentProfile.pinned_post_id || null);
       if (document.getElementById("mySavedReelsFeed").style.display === "grid") {
         loadSavedReelsOnProfile();
       }
@@ -3541,13 +3960,14 @@
       currentProfile.avatar_url = urlData.publicUrl;
       syncAvatarsAcrossUI();
       loadPosts();
-      loadPosts(currentUser.id, "myPostsFeed");
+      loadPosts(currentUser.id, "myPostsFeed", currentProfile.pinned_post_id || null);
       alert("Profile photo updated!");
     }
 
     async function updateProfile() {
       const newName = document.getElementById("editFullName").value.trim();
       const newBio = document.getElementById("editBio").value.trim();
+      const newLink = document.getElementById("editBioLink").value.trim();
       const btn = document.getElementById("saveProfileBtn");
 
       if (!newName) {
@@ -3557,7 +3977,10 @@
 
       btn.disabled = true;
       btn.textContent = "Saving...";
-      const { error } = await supabaseClient.from("profiles").update({ full_name: newName, bio: newBio }).eq("id", currentUser.id);
+      const { error } = await supabaseClient
+        .from("profiles")
+        .update({ full_name: newName, bio: newBio, bio_link: newLink })
+        .eq("id", currentUser.id);
       btn.disabled = false;
       btn.textContent = "Save Profile";
 
@@ -3566,11 +3989,14 @@
         return;
       }
 
+      currentProfile.full_name = newName;
+      currentProfile.bio = newBio;
+      currentProfile.bio_link = newLink;
       alert("Profile updated!");
       loadProfileTab();
     }
 
-    // CHATS, GROUPS, CALL ROOMS, READ RECEIPTS, PHOTOS & VOICE NOTES
+    // CHATS, GROUPS, MEDIA FILTER, GROUP MUTE, CALL ROOMS, READ RECEIPTS & VOICE NOTES
     async function loadAllUsers() {
       const { data: users } = await supabaseClient.from("profiles").select("*").neq("id", currentUser.id);
       allUsersCache = users || [];
@@ -3654,6 +4080,7 @@
       container.innerHTML = "";
       filtered.forEach(group => {
         const gUnread = groupUnreadCounts[group.id] || 0;
+        const isMuted = mutedGroupIds.has(group.id);
         const div = document.createElement("div");
         div.className = "user-list-item";
         div.innerHTML = `
@@ -3663,7 +4090,7 @@
             </div>
             <div>
               <strong class="g-name"></strong>
-              <small style="display:block; color:#aaa;">Group Chat</small>
+              <small style="display:block; color:#aaa;">${isMuted ? "🔇 Muted Group" : "Group Chat"}</small>
             </div>
           </div>
           <div class="chat-row-right">
@@ -3675,6 +4102,56 @@
         div.querySelector(".chat-btn").addEventListener("click", () => openGroupRoom(group));
         container.appendChild(div);
       });
+    }
+
+    function toggleActiveGroupMute() {
+      if (!activeGroup) return;
+      if (mutedGroupIds.has(activeGroup.id)) {
+        mutedGroupIds.delete(activeGroup.id);
+      } else {
+        mutedGroupIds.add(activeGroup.id);
+      }
+      localStorage.setItem("jchat_muted_groups", JSON.stringify(Array.from(mutedGroupIds)));
+      updateMuteGroupBtnLabel();
+      renderGroupsList();
+    }
+
+    function updateMuteGroupBtnLabel() {
+      const btn = document.getElementById("muteGroupRoomBtn");
+      if (!btn || !activeGroup) return;
+      const muted = mutedGroupIds.has(activeGroup.id);
+      btn.textContent = muted ? "🔇 Unmute" : "🔔 Mute Group";
+      btn.classList.toggle("active", muted);
+    }
+
+    function setChatMediaFilter(mode) {
+      chatMediaFilter = mode;
+      document.getElementById("mediaFilterAllBtn").classList.toggle("active", mode === "all");
+      document.getElementById("mediaFilterPhotosBtn").classList.toggle("active", mode === "photos");
+      document.getElementById("mediaFilterVoiceBtn").classList.toggle("active", mode === "voice");
+      renderFilteredChatMessages();
+    }
+
+    function renderFilteredChatMessages() {
+      renderedMessageIds.clear();
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = "";
+
+      const list = currentChatMessagesCache.filter(msg => {
+        if (chatMediaFilter === "photos") return Boolean(msg.image_url);
+        if (chatMediaFilter === "voice") return Boolean(msg.audio_url);
+        return true;
+      });
+
+      if (list.length === 0) {
+        box.innerHTML = `<p class="empty-message">No messages match this filter yet.</p>`;
+        return;
+      }
+
+      list.forEach(item => {
+        appendMessageBubble(item.msg, item.senderLabel || null);
+      });
+      box.scrollTop = box.scrollHeight;
     }
 
     async function refreshChatPreviews() {
@@ -3850,6 +4327,8 @@
     async function openChatRoom(partner) {
       activeChatPartner = partner;
       activeGroup = null;
+      chatMediaFilter = "all";
+      document.getElementById("muteGroupRoomBtn").style.display = "none";
       unreadCounts[partner.id] = 0;
       updateChatsNavBadge();
       renderChatsTabLists();
@@ -3867,6 +4346,9 @@
     async function openGroupRoom(group) {
       activeGroup = group;
       activeChatPartner = null;
+      chatMediaFilter = "all";
+      document.getElementById("muteGroupRoomBtn").style.display = "inline-block";
+      updateMuteGroupBtnLabel();
       groupUnreadCounts[group.id] = 0;
       updateChatsNavBadge();
       renderGroupsList();
@@ -3899,17 +4381,14 @@
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChatPartner.id}),and(sender_id.eq.${activeChatPartner.id},receiver_id.eq.${currentUser.id})`)
         .order("created_at", { ascending: true });
 
-      renderedMessageIds.clear();
-      const box = document.getElementById("chatMessages");
-      box.innerHTML = "";
+      currentChatMessagesCache = (messages || []).map(msg => ({
+        msg,
+        senderLabel: null,
+        image_url: msg.image_url,
+        audio_url: msg.audio_url
+      }));
 
-      if (!messages || messages.length === 0) {
-        box.innerHTML = `<p class="empty-message">No messages yet. Say hello, send a photo, start a call, or record a voice note!</p>`;
-        return;
-      }
-
-      messages.forEach(msg => appendMessageBubble(msg));
-      box.scrollTop = box.scrollHeight;
+      setChatMediaFilter("all");
     }
 
     async function loadGroupConversation() {
@@ -3921,20 +4400,14 @@
         .eq("group_id", activeGroup.id)
         .order("created_at", { ascending: true });
 
-      renderedMessageIds.clear();
-      const box = document.getElementById("chatMessages");
-      box.innerHTML = "";
+      currentChatMessagesCache = (messages || []).map(msg => ({
+        msg,
+        senderLabel: msg.sender_id !== currentUser.id ? (msg.profiles?.full_name || msg.profiles?.username || "Member") : null,
+        image_url: msg.image_url,
+        audio_url: msg.audio_url
+      }));
 
-      if (!messages || messages.length === 0) {
-        box.innerHTML = `<p class="empty-message">Welcome to ${activeGroup.name}! Send the first message.</p>`;
-        return;
-      }
-
-      messages.forEach(msg => {
-        const senderLabel = msg.profiles?.full_name || msg.profiles?.username || "Member";
-        appendMessageBubble(msg, msg.sender_id !== currentUser.id ? senderLabel : null);
-      });
-      box.scrollTop = box.scrollHeight;
+      setChatMediaFilter("all");
     }
 
     function appendMessageBubble(msg, senderLabel = null) {
@@ -4070,6 +4543,7 @@
       }
 
       bubbleEl.remove();
+      currentChatMessagesCache = currentChatMessagesCache.filter(item => item.msg.id !== msgId);
       allMessagesCache = allMessagesCache.filter(m => m.id !== msgId);
       renderChatsTabLists();
     }
@@ -4115,7 +4589,10 @@
             .single();
 
           if (error) return alert("Voice note failed: " + error.message);
-          if (data) appendMessageBubble(data);
+          if (data) {
+            currentChatMessagesCache.push({ msg: data, senderLabel: null, image_url: data.image_url, audio_url: data.audio_url });
+            appendMessageBubble(data);
+          }
           return;
         }
 
@@ -4133,6 +4610,7 @@
         if (error) return alert("Voice note failed: " + error.message);
         if (data) {
           allMessagesCache.unshift(data);
+          currentChatMessagesCache.push({ msg: data, senderLabel: null, image_url: data.image_url, audio_url: data.audio_url });
           appendMessageBubble(data);
           renderChatsTabLists();
         }
@@ -4153,7 +4631,10 @@
             .single();
 
           if (error) return alert("Photo failed: " + error.message);
-          if (data) appendMessageBubble(data);
+          if (data) {
+            currentChatMessagesCache.push({ msg: data, senderLabel: null, image_url: data.image_url, audio_url: data.audio_url });
+            appendMessageBubble(data);
+          }
           return;
         }
 
@@ -4171,6 +4652,7 @@
         if (error) return alert("Photo failed: " + error.message);
         if (data) {
           allMessagesCache.unshift(data);
+          currentChatMessagesCache.push({ msg: data, senderLabel: null, image_url: data.image_url, audio_url: data.audio_url });
           appendMessageBubble(data);
           renderChatsTabLists();
         }
@@ -4195,7 +4677,10 @@
           .single();
 
         if (error) return alert("Group message failed: " + error.message);
-        if (data) appendMessageBubble(data);
+        if (data) {
+          currentChatMessagesCache.push({ msg: data, senderLabel: null, image_url: data.image_url, audio_url: data.audio_url });
+          appendMessageBubble(data);
+        }
         return;
       }
 
@@ -4213,6 +4698,7 @@
       if (error) return alert("Message failed: " + error.message);
       if (data) {
         allMessagesCache.unshift(data);
+        currentChatMessagesCache.push({ msg: data, senderLabel: null, image_url: data.image_url, audio_url: data.audio_url });
         appendMessageBubble(data);
         renderChatsTabLists();
       }
@@ -4346,6 +4832,7 @@
               (msg.sender_id === activeChatPartner.id && msg.receiver_id === currentUser.id));
 
           if (isCurrentChat) {
+            currentChatMessagesCache.push({ msg, senderLabel: null, image_url: msg.image_url, audio_url: msg.audio_url });
             appendMessageBubble(msg);
             if (msg.receiver_id === currentUser.id) {
               await markPartnerMessagesAsRead(activeChatPartner.id);
@@ -4389,18 +4876,23 @@
             const label = msg.sender_id !== currentUser.id
               ? (sender?.full_name || sender?.username || "Member")
               : null;
+            currentChatMessagesCache.push({ msg, senderLabel: label, image_url: msg.image_url, audio_url: msg.audio_url });
             appendMessageBubble(msg, label);
           } else if (msg.sender_id !== currentUser.id) {
-            groupUnreadCounts[group.id] = (groupUnreadCounts[group.id] || 0) + 1;
-            updateChatsNavBadge();
-            renderGroupsList();
+            if (!mutedGroupIds.has(group.id)) {
+              groupUnreadCounts[group.id] = (groupUnreadCounts[group.id] || 0) + 1;
+              updateChatsNavBadge();
+              renderGroupsList();
+            }
 
             const sender = allUsersCache.find(u => u.id === msg.sender_id);
             const senderName = sender?.full_name || sender?.username || "Member";
             const msgBody = getMessagePreviewLabel(msg);
 
             addNotification(`New message in group "${group.name}"`);
-            triggerSystemNotification(`${group.name} (~ ${senderName})`, msgBody, "./icon.png");
+            if (!mutedGroupIds.has(group.id)) {
+              triggerSystemNotification(`${group.name} (~ ${senderName})`, msgBody, "./icon.png");
+            }
           }
         })
         .subscribe();
