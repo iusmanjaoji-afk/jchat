@@ -1,4 +1,4 @@
-   <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -28,7 +28,7 @@
 
     /* HEADER */
     header {
-      background: rgba(24, 25, 32, 0.92);
+      background: rgba(24, 25, 32, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       padding: 13px 16px;
@@ -485,13 +485,13 @@
       cursor: pointer;
     }
 
-    #imageFileName {
+    #imageFileName, #reelFileName {
       font-size: 12px;
       color: #8289ff;
       margin-left: 6px;
     }
 
-    .create-post button {
+    .create-post button, .reel-upload-box button {
       background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
       border: none;
@@ -622,7 +622,49 @@
       font-weight: bold;
     }
 
-    /* CHATS, GROUPS & ONLINE STATUS */
+    /* REELS TAB */
+    .reel-upload-box {
+      background: #181920;
+      border: 1px solid #242632;
+      margin: 14px 10px;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .reel-upload-box h3 {
+      color: #8289ff;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .reel-upload-box input[type="text"] {
+      width: 100%;
+      background: #23252f;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      color: white;
+      margin-top: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .reel-card {
+      background: #181920;
+      border: 1px solid #242632;
+      margin: 14px 10px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .reel-video {
+      width: 100%;
+      max-height: 460px;
+      background: #07080b;
+      display: block;
+    }
+
+    /* CHATS, GROUPS, FOLLOW BUTTONS & ONLINE STATUS */
     .section-card {
       background: #181920;
       border: 1px solid #242632;
@@ -782,7 +824,7 @@
       color: #b5b8c8;
       font-size: 12px;
       margin-top: 3px;
-      max-width: 170px;
+      max-width: 150px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -791,7 +833,7 @@
     .chat-row-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -817,14 +859,31 @@
       font-weight: bold;
       padding: 1px 6px;
       border-radius: 999px;
-      margin-left: 3px;
+      margin-left: 2px;
+    }
+
+    .follow-btn {
+      background: #23252f;
+      color: #8289ff;
+      border: 1px solid #3c3f54;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .follow-btn.following {
+      background: rgba(94, 234, 212, 0.14);
+      border-color: #5eead4;
+      color: #5eead4;
     }
 
     .chat-btn {
       background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
       border: none;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
@@ -1046,10 +1105,11 @@
     .profile-stats {
       display: flex;
       justify-content: center;
-      gap: 24px;
+      gap: 18px;
       margin: 12px 0;
       font-size: 13px;
       color: #c8ceff;
+      flex-wrap: wrap;
     }
 
     .avatar-upload-btn {
@@ -1124,7 +1184,7 @@
       font-size: 14px;
     }
 
-    /* BOTTOM NAV */
+    /* CLEAN 5-TAB BOTTOM NAV */
     nav {
       position: fixed;
       bottom: 0;
@@ -1135,7 +1195,7 @@
       -webkit-backdrop-filter: blur(12px);
       display: none;
       justify-content: space-around;
-      padding: 11px 5px;
+      padding: 10px 4px;
       border-top: 1px solid #262834;
       z-index: 20;
     }
@@ -1144,7 +1204,8 @@
       background: none;
       border: none;
       color: #9ca0b5;
-      font-size: 12px;
+      font-size: 11px;
+      flex: 1;
     }
 
     nav button.active {
@@ -1154,8 +1215,8 @@
 
     nav span {
       display: block;
-      font-size: 20px;
-      margin-bottom: 4px;
+      font-size: 19px;
+      margin-bottom: 3px;
     }
   </style>
 </head>
@@ -1263,6 +1324,7 @@
 
       <div class="filter-pills">
         <button class="filter-pill active" data-filter="all" type="button">All Posts</button>
+        <button class="filter-pill" data-filter="following" type="button">Following</button>
         <button class="filter-pill" data-filter="photos" type="button">Photos Only</button>
         <button class="filter-pill" data-filter="mine" type="button">My Posts</button>
       </div>
@@ -1272,7 +1334,27 @@
       </main>
     </div>
 
-    <!-- 2. CHATS TAB -->
+    <!-- 2. REELS TAB -->
+    <div id="reelsTab" class="tab-view">
+      <section class="reel-upload-box">
+        <h3>Create a Reel</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <label for="reelVideoInput" class="image-upload-label">🎬 Choose Video</label>
+            <input id="reelVideoInput" type="file" accept="video/*" style="display:none">
+            <span id="reelFileName"></span>
+          </div>
+          <button id="uploadReelBtn" type="button">Publish Reel</button>
+        </div>
+        <input id="reelCaptionInput" type="text" placeholder="Write a caption for your reel...">
+      </section>
+
+      <div id="reelsFeed">
+        <p class="empty-message">Loading reels...</p>
+      </div>
+    </div>
+
+    <!-- 3. CHATS TAB -->
     <div id="chatsTab" class="tab-view">
       <div id="userListSection" class="section-card">
         <div class="chat-top-row">
@@ -1340,7 +1422,7 @@
       </div>
     </div>
 
-    <!-- 3. EXPLORE TAB -->
+    <!-- 4. EXPLORE TAB -->
     <div id="exploreTab" class="tab-view">
       <div class="section-card">
         <h3 style="margin-bottom: 12px; color: #8289ff;">Discover People</h3>
@@ -1349,7 +1431,7 @@
       </div>
     </div>
 
-    <!-- 4. PROFILE TAB -->
+    <!-- 5. PROFILE TAB -->
     <div id="profileTab" class="tab-view">
       <div class="section-card">
         <div class="profile-header">
@@ -1362,6 +1444,8 @@
           <p id="profileDisplayUsername" style="color: #8289ff; font-size: 14px; margin-top: 4px;">@username</p>
           <div class="profile-stats">
             <span><strong id="profilePostsCount">0</strong> Posts</span>
+            <span><strong id="profileFollowersCount">0</strong> Followers</span>
+            <span><strong id="profileFollowingCount">0</strong> Following</span>
             <span><strong id="profileGroupsCount">0</strong> Groups</span>
           </div>
         </div>
@@ -1395,10 +1479,13 @@
 
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- CLEAN 5-TAB BOTTOM NAVIGATION -->
   <nav id="bottomNav">
     <button id="nav-home" class="active" type="button">
       <span>⌂</span>Home
+    </button>
+    <button id="nav-reels" type="button">
+      <span>▶</span>Reels
     </button>
     <button id="nav-chats" type="button">
       <span>✉</span>Chats
@@ -1424,6 +1511,8 @@
     let groupsCache = [];
     let allMessagesCache = [];
     let storiesCache = [];
+    let followingIds = new Set();
+    let followerCount = 0;
     let unreadCounts = {};
     let notificationsCache = [];
     let onlineUserIds = new Set();
@@ -1489,7 +1578,6 @@
       } catch (e) {}
     }
 
-    // SERVICE WORKER FOR SYSTEM NOTIFICATIONS
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
@@ -1615,6 +1703,12 @@
       });
     });
 
+    document.getElementById("reelVideoInput").addEventListener("change", (e) => {
+      const label = document.getElementById("reelFileName");
+      label.textContent = e.target.files.length > 0 ? e.target.files[0].name : "";
+    });
+    document.getElementById("uploadReelBtn").addEventListener("click", uploadReel);
+
     document.getElementById("toggleGroupCreatorBtn").addEventListener("click", () => {
       const box = document.getElementById("groupCreatorBox");
       box.style.display = box.style.display === "block" ? "none" : "block";
@@ -1651,6 +1745,7 @@
     document.getElementById("saveProfileBtn").addEventListener("click", updateProfile);
 
     document.getElementById("nav-home").addEventListener("click", () => switchTab("home"));
+    document.getElementById("nav-reels").addEventListener("click", () => switchTab("reels"));
     document.getElementById("nav-chats").addEventListener("click", () => switchTab("chats"));
     document.getElementById("nav-explore").addEventListener("click", () => switchTab("explore"));
     document.getElementById("nav-profile").addEventListener("click", () => switchTab("profile"));
@@ -1669,8 +1764,10 @@
 
         await ensureProfileExists();
         syncAvatarsAcrossUI();
+        await loadFollowData();
         loadStories();
         loadPosts();
+        loadReels();
         loadAllUsers();
         loadMyGroups();
         subscribeToMessages();
@@ -1702,12 +1799,189 @@
         loadStories();
         loadPosts();
       }
+      if (tabName === "reels") loadReels();
       if (tabName === "chats") {
         loadAllUsers();
         loadMyGroups();
       }
       if (tabName === "explore") loadAllUsers();
       if (tabName === "profile") loadProfileTab();
+    }
+
+    // FOLLOW SYSTEM
+    async function loadFollowData() {
+      const { data: followingRows } = await supabaseClient
+        .from("follows")
+        .select("following_id")
+        .eq("follower_id", currentUser.id);
+
+      followingIds = new Set((followingRows || []).map(r => r.following_id));
+
+      const { count } = await supabaseClient
+        .from("follows")
+        .select("*", { count: "exact", head: true })
+        .eq("following_id", currentUser.id);
+
+      followerCount = count || 0;
+    }
+
+    async function toggleFollowUser(targetUserId, targetName = "User") {
+      if (!targetUserId || targetUserId === currentUser.id) return;
+
+      if (followingIds.has(targetUserId)) {
+        const { error } = await supabaseClient
+          .from("follows")
+          .delete()
+          .eq("follower_id", currentUser.id)
+          .eq("following_id", targetUserId);
+
+        if (!error) {
+          followingIds.delete(targetUserId);
+          addNotification(`Unfollowed ${targetName}`);
+        }
+      } else {
+        const { error } = await supabaseClient
+          .from("follows")
+          .insert({ follower_id: currentUser.id, following_id: targetUserId });
+
+        if (!error) {
+          followingIds.add(targetUserId);
+          addNotification(`Now following ${targetName}`);
+        }
+      }
+
+      renderChatsTabLists();
+      renderUsersList(allUsersCache, "exploreUsersList");
+      if (currentFeedFilter === "following") loadPosts();
+      if (document.getElementById("profileTab").classList.contains("active")) {
+        loadProfileTab();
+      }
+    }
+
+    // REELS SYSTEM
+    async function uploadReel() {
+      const fileInput = document.getElementById("reelVideoInput");
+      const captionInput = document.getElementById("reelCaptionInput");
+      const btn = document.getElementById("uploadReelBtn");
+      const file = fileInput.files[0];
+      const caption = captionInput.value.trim();
+
+      if (!file) {
+        alert("Please choose a short video file first!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      const ext = file.name.split(".").pop() || "mp4";
+      const fileName = `reel-${currentUser.id}-${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("reels")
+        .upload(fileName, file, { contentType: file.type || "video/mp4" });
+
+      if (uploadError) {
+        btn.disabled = false;
+        btn.textContent = "Publish Reel";
+        alert("Reel upload failed: " + uploadError.message);
+        return;
+      }
+
+      const { data: urlData } = supabaseClient.storage.from("reels").getPublicUrl(fileName);
+      const { error: insertError } = await supabaseClient.from("reels").insert({
+        user_id: currentUser.id,
+        video_url: urlData.publicUrl,
+        caption
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Publish Reel";
+
+      if (insertError) {
+        alert("Could not save reel: " + insertError.message);
+        return;
+      }
+
+      fileInput.value = "";
+      captionInput.value = "";
+      document.getElementById("reelFileName").textContent = "";
+      addNotification("Published a new Reel!");
+      loadReels();
+    }
+
+    async function deleteReel(reelId) {
+      if (!confirm("Delete this reel?")) return;
+      const { error } = await supabaseClient
+        .from("reels")
+        .delete()
+        .eq("id", reelId)
+        .eq("user_id", currentUser.id);
+      if (!error) loadReels();
+    }
+
+    async function loadReels() {
+      const container = document.getElementById("reelsFeed");
+      if (!container) return;
+
+      const { data: reels, error } = await supabaseClient
+        .from("reels")
+        .select("id, user_id, video_url, caption, created_at, profiles ( full_name, username, avatar_url )")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        container.innerHTML = `<p class="empty-message">Could not load reels: ${error.message}</p>`;
+        return;
+      }
+
+      if (!reels || reels.length === 0) {
+        container.innerHTML = `<p class="empty-message">No reels yet. Upload the first short video above!</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      reels.forEach(reel => {
+        const authorName = reel.profiles?.full_name || reel.profiles?.username || "JChat Creator";
+        const avatarSrc = getAvatarUrl(reel.user_id, reel.profiles?.avatar_url);
+        const timeStr = new Date(reel.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const isOwner = reel.user_id === currentUser.id;
+        const isFollowing = followingIds.has(reel.user_id);
+
+        const card = document.createElement("article");
+        card.className = "reel-card";
+        card.innerHTML = `
+          <div class="post-header">
+            <div class="post-header-left">
+              <img src="${avatarSrc}" alt="Avatar">
+              <div>
+                <strong class="r-author"></strong>
+                <small>${timeStr}</small>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${!isOwner ? `<button class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>` : ""}
+              ${isOwner ? `<button class="delete-post-btn" type="button">🗑</button>` : ""}
+            </div>
+          </div>
+          <video class="reel-video" src="${reel.video_url}" controls playsinline preload="metadata"></video>
+          ${reel.caption ? `<p class="post-text" style="padding-top:12px;"></p>` : ""}
+        `;
+
+        card.querySelector(".r-author").textContent = authorName;
+        if (reel.caption) card.querySelector(".post-text").textContent = reel.caption;
+
+        const followBtn = card.querySelector(".follow-btn");
+        if (followBtn) {
+          followBtn.addEventListener("click", () => toggleFollowUser(reel.user_id, authorName));
+        }
+
+        const delBtn = card.querySelector(".delete-post-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", () => deleteReel(reel.id));
+        }
+
+        container.appendChild(card);
+      });
     }
 
     // REAL-TIME ONLINE PRESENCE & TYPING INDICATORS
@@ -2084,6 +2358,14 @@
       } else if (targetElementId === "feed") {
         if (currentFeedFilter === "mine") query = query.eq("user_id", currentUser.id);
         if (currentFeedFilter === "photos") query = query.not("image_url", "is", null);
+        if (currentFeedFilter === "following") {
+          const ids = Array.from(followingIds);
+          if (ids.length === 0) {
+            feed.innerHTML = `<p class="empty-message">You aren't following anyone yet. Check Explore to follow people!</p>`;
+            return;
+          }
+          query = query.in("user_id", ids);
+        }
       }
 
       const { data: posts, error } = await query;
@@ -2105,6 +2387,7 @@
         const commentsList = post.comments || [];
         const isLikedByMe = likesList.some(l => l.user_id === currentUser.id);
         const isOwner = post.user_id === currentUser.id;
+        const isFollowing = followingIds.has(post.user_id);
 
         const article = document.createElement("article");
         article.className = "post";
@@ -2117,7 +2400,10 @@
                 <small>${timeString}</small>
               </div>
             </div>
-            ${isOwner ? `<button class="delete-post-btn" type="button">🗑 Delete</button>` : ""}
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${!isOwner ? `<button class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>` : ""}
+              ${isOwner ? `<button class="delete-post-btn" type="button">🗑 Delete</button>` : ""}
+            </div>
           </div>
           ${post.content ? `<p class="post-text"></p>` : ""}
           ${post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post photo">` : ""}
@@ -2141,6 +2427,9 @@
 
         article.querySelector(".author-name").textContent = authorName;
         if (post.content) article.querySelector(".post-text").textContent = post.content;
+
+        const followBtn = article.querySelector(".follow-btn");
+        if (followBtn) followBtn.addEventListener("click", () => toggleFollowUser(post.user_id, authorName));
 
         const deleteBtn = article.querySelector(".delete-post-btn");
         if (deleteBtn) deleteBtn.addEventListener("click", () => deletePost(post.id));
@@ -2211,11 +2500,14 @@
     // PROFILE
     async function loadProfileTab() {
       await ensureProfileExists();
+      await loadFollowData();
       syncAvatarsAcrossUI();
       document.getElementById("profileDisplayName").textContent = currentProfile.full_name || "JChat User";
       document.getElementById("profileDisplayUsername").textContent = "@" + (currentProfile.username || "user");
       document.getElementById("editFullName").value = currentProfile.full_name || "";
       document.getElementById("editBio").value = currentProfile.bio || "";
+      document.getElementById("profileFollowersCount").textContent = followerCount;
+      document.getElementById("profileFollowingCount").textContent = followingIds.size;
       document.getElementById("profileGroupsCount").textContent = groupsCache.length;
 
       const { count } = await supabaseClient
@@ -2461,6 +2753,8 @@
 
     function createUserChatRow(user, previewText = null, timeText = "", unreadCount = 0) {
       const isOnline = onlineUserIds.has(user.id);
+      const isFollowing = followingIds.has(user.id);
+      const displayName = user.full_name || "JChat User";
       const div = document.createElement("div");
       div.className = "user-list-item";
       div.innerHTML = `
@@ -2478,15 +2772,18 @@
         <div class="chat-row-right">
           ${timeText ? `<span class="chat-time-badge">${timeText}</span>` : ""}
           ${unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : ""}
+          <button class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>
           <button class="chat-btn" type="button">${previewText ? "Open" : "Message"}</button>
         </div>
       `;
 
-      div.querySelector(".u-name").textContent = user.full_name || "JChat User";
+      div.querySelector(".u-name").textContent = displayName;
       div.querySelector(".u-handle").textContent = isOnline
         ? "Online"
         : "@" + (user.username || "user");
       if (previewText) div.querySelector(".chat-preview-text").textContent = previewText;
+
+      div.querySelector(".follow-btn").addEventListener("click", () => toggleFollowUser(user.id, displayName));
       div.querySelector(".chat-btn").addEventListener("click", () => {
         switchTab("chats");
         openChatRoom(user);
