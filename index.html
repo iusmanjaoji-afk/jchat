@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -154,6 +154,68 @@
       color: #8f93a8;
       font-size: 11px;
       margin-top: 3px;
+    }
+
+    /* PUBLIC PROFILE MODAL */
+    #publicProfileModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      z-index: 60;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .pub-profile-card {
+      background: #181920;
+      border: 1px solid #2e3142;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 18px;
+      position: relative;
+    }
+
+    .pub-profile-top {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .pub-profile-center {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #262834;
+    }
+
+    .pub-profile-center img {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid #7775ff;
+      object-fit: cover;
+      margin-bottom: 8px;
+    }
+
+    .pub-profile-bio {
+      color: #c2c5d6;
+      font-size: 13px;
+      margin: 8px 0 12px;
+      line-height: 1.4;
+    }
+
+    .pub-profile-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .clickable-user {
+      cursor: pointer;
     }
 
     /* AUTH SCREEN */
@@ -435,7 +497,7 @@
       border-color: #7775ff;
     }
 
-    /* CREATE POST */
+    /* CREATE POST & POLL BUILDER */
     .create-post {
       background: #181920;
       border: 1px solid #242632;
@@ -467,6 +529,31 @@
       outline: none;
     }
 
+    .poll-builder-box {
+      display: none;
+      background: #121318;
+      border: 1px solid #2a2d3d;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .poll-builder-box.open {
+      display: block;
+    }
+
+    .poll-builder-box input {
+      width: 100%;
+      background: #23252f;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: white;
+      font-size: 13px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
     .create-post-footer {
       display: flex;
       justify-content: space-between;
@@ -476,22 +563,32 @@
       flex-wrap: wrap;
     }
 
+    .create-tools-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .image-upload-label {
       background: #23252f;
       color: #ccc;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 20px;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
+      border: none;
     }
 
     #imageFileName, #reelFileName {
       font-size: 12px;
       color: #8289ff;
-      margin-left: 6px;
+      margin-left: 4px;
     }
 
-    .create-post button, .reel-upload-box button {
+    .create-post > .create-post-footer button#postBtn,
+    .reel-upload-box button {
       background: linear-gradient(135deg, #7775ff, #5b58f5);
       color: white;
       border: none;
@@ -562,6 +659,55 @@
       display: block;
     }
 
+    /* POLL DISPLAY INSIDE POST */
+    .post-poll-box {
+      padding: 0 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poll-option-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: #23252f;
+      border: 1px solid #323546;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13px;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .poll-option-btn.voted {
+      border-color: #7775ff;
+      font-weight: bold;
+    }
+
+    .poll-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(119, 117, 255, 0.25);
+      z-index: 0;
+      transition: width 0.25s ease;
+    }
+
+    .poll-option-text, .poll-option-pct {
+      position: relative;
+      z-index: 1;
+    }
+
+    .poll-total-votes {
+      font-size: 11px;
+      color: #8f93a8;
+    }
+
     .post-actions {
       display: flex;
       justify-content: space-around;
@@ -627,19 +773,34 @@
       font-weight: bold;
     }
 
-    /* SHORT-VIDEO REELS FEED (TIKTOK SNAP + AUTO-PAUSE) */
+    /* SHORT-VIDEO REELS FEED (TIKTOK SNAP + AUTO-PAUSE + FOR YOU / FOLLOWING) */
     .reels-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px 6px;
+      padding: 10px 14px 8px;
       gap: 8px;
     }
 
-    .reels-top-bar h3 {
-      font-size: 18px;
+    .reels-mode-tabs {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .reels-mode-btn {
+      background: none;
+      border: none;
+      color: #8f93a8;
+      font-size: 15px;
+      font-weight: 700;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .reels-mode-btn.active {
       color: #fff;
-      font-weight: 800;
+      border-bottom-color: #8289ff;
     }
 
     .reel-upload-box {
@@ -1118,6 +1279,11 @@
       border: 2px solid #7775ff;
     }
 
+    .chat-partner-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
     .chat-partner-meta strong {
       display: block;
       font-size: 15px;
@@ -1127,6 +1293,17 @@
       color: #8289ff;
       font-size: 12px;
       display: block;
+    }
+
+    .call-room-btn {
+      background: #1d352d;
+      color: #5eead4;
+      border: 1px solid #2d5c4d;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
     }
 
     .typing-status {
@@ -1175,6 +1352,26 @@
       border-bottom-left-radius: 4px;
     }
 
+    .call-invite-card {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 2px;
+    }
+
+    .call-invite-card a {
+      display: inline-block;
+      margin-top: 6px;
+      background: #5eead4;
+      color: #0b1915;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
     .msg-photo {
       max-width: 220px;
       max-height: 220px;
@@ -1201,7 +1398,12 @@
 
     .msg-footer-meta small {
       font-size: 10px;
-      opacity: 0.75;
+      opacity: 0.78;
+    }
+
+    .seen-tag {
+      color: #5eead4;
+      font-weight: bold;
     }
 
     .msg-action-bar {
@@ -1286,7 +1488,7 @@
       flex-shrink: 0;
     }
 
-    /* PROFILE TAB & SETTINGS */
+    /* PROFILE TAB & SAVED REELS */
     .profile-header {
       text-align: center;
       padding: 20px 10px 10px;
@@ -1376,6 +1578,73 @@
       cursor: pointer;
     }
 
+    .profile-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 10px 8px;
+      background: #181920;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid #242632;
+    }
+
+    .profile-subtab-btn {
+      background: transparent;
+      border: none;
+      color: #9ca0b5;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .profile-subtab-btn.active {
+      background: #7775ff;
+      color: white;
+    }
+
+    .saved-reels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 6px 10px 20px;
+    }
+
+    .saved-reel-card {
+      background: #181920;
+      border: 1px solid #262834;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .saved-reel-card video {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #050608;
+      display: block;
+    }
+
+    .saved-reel-meta {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .saved-reel-meta strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .saved-reel-meta p {
+      color: #aaa;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
     .empty-message {
       text-align: center;
       color: #777;
@@ -1445,6 +1714,29 @@
     </div>
   </div>
 
+  <!-- PUBLIC PROFILE MODAL -->
+  <div id="publicProfileModal">
+    <div class="pub-profile-card">
+      <div class="pub-profile-top">
+        <button id="closePubProfileBtn" class="close-story-btn" type="button">✕</button>
+      </div>
+      <div class="pub-profile-center">
+        <img id="pubProfileAvatar" src="https://i.pravatar.cc/150" alt="User">
+        <h3 id="pubProfileName">User</h3>
+        <p id="pubProfileHandle" style="color:#8289ff; font-size:13px; margin-top:2px;">@username</p>
+        <p id="pubProfileBio" class="pub-profile-bio"></p>
+        <div class="profile-stats">
+          <span><strong id="pubPostsCount">0</strong> Posts</span>
+          <span><strong id="pubFollowersCount">0</strong> Followers</span>
+          <span><strong id="pubFollowingCount">0</strong> Following</span>
+        </div>
+        <div id="pubProfileActions" class="pub-profile-actions"></div>
+      </div>
+      <h4 style="margin: 14px 4px 6px; font-size:13px; color:#8f93a8;">Recent Posts</h4>
+      <div id="pubProfilePosts"></div>
+    </div>
+  </div>
+
   <!-- STORY VIEWER MODAL -->
   <div id="storyModal">
     <div class="story-card">
@@ -1509,12 +1801,21 @@
       <section class="create-post">
         <div class="post-input">
           <img id="createPostAvatar" src="https://i.pravatar.cc/100?img=12" alt="Avatar">
-          <input id="postInput" type="text" placeholder="What's on your mind?">
+          <input id="postInput" type="text" placeholder="What's on your mind or ask a poll question?">
         </div>
+
+        <div id="pollBuilderBox" class="poll-builder-box">
+          <input id="pollOpt1" type="text" placeholder="Option 1 (required for poll)">
+          <input id="pollOpt2" type="text" placeholder="Option 2 (required for poll)">
+          <input id="pollOpt3" type="text" placeholder="Option 3 (optional)">
+          <input id="pollOpt4" type="text" placeholder="Option 4 (optional)">
+        </div>
+
         <div class="create-post-footer">
-          <div>
+          <div class="create-tools-left">
             <label for="postImageInput" class="image-upload-label">📷 Photo</label>
             <input id="postImageInput" type="file" accept="image/*" style="display:none">
+            <button id="togglePollBuilderBtn" class="image-upload-label" type="button">📊 Poll</button>
             <span id="imageFileName"></span>
           </div>
           <button id="postBtn" type="button">Post</button>
@@ -1536,7 +1837,10 @@
     <!-- 2. REELS TAB -->
     <div id="reelsTab" class="tab-view">
       <div class="reels-top-bar">
-        <h3>Reels</h3>
+        <div class="reels-mode-tabs">
+          <button id="reelsForYouBtn" class="reels-mode-btn active" type="button">For You</button>
+          <button id="reelsFollowingBtn" class="reels-mode-btn" type="button">Following</button>
+        </div>
         <button id="toggleReelUploaderBtn" class="secondary-pill-btn" type="button">+ Upload Reel</button>
       </div>
 
@@ -1564,7 +1868,7 @@
         <div class="chat-top-row">
           <div>
             <h3>Chats</h3>
-            <p class="chat-subtitle">Direct messages, voice notes, photos & groups.</p>
+            <p class="chat-subtitle">Direct messages, voice notes, photos, calls & groups.</p>
           </div>
           <button id="toggleGroupCreatorBtn" class="secondary-pill-btn" type="button">+ New Group</button>
         </div>
@@ -1606,6 +1910,7 @@
             <small id="chatPartnerHandle">@username</small>
             <small id="chatTypingStatus" class="typing-status" style="display:none;">typing...</small>
           </div>
+          <button id="startCallRoomBtn" class="call-room-btn" type="button" title="Start Video/Voice Call">📹 Call</button>
         </div>
 
         <div id="chatMessages" class="chat-messages"></div>
@@ -1677,8 +1982,13 @@
         </div>
       </div>
 
-      <h3 style="margin: 18px 14px 8px; font-size: 16px; color: #aaa;">Your Posts</h3>
+      <div class="profile-subtabs">
+        <button id="profileMyPostsTabBtn" class="profile-subtab-btn active" type="button">My Posts</button>
+        <button id="profileSavedReelsTabBtn" class="profile-subtab-btn" type="button">Saved Reels</button>
+      </div>
+
       <div id="myPostsFeed"></div>
+      <div id="mySavedReelsFeed" class="saved-reels-grid" style="display:none;"></div>
     </div>
 
   </div>
@@ -1720,10 +2030,12 @@
     let followingIds = new Set();
     let followerCount = 0;
     let unreadCounts = {};
+    let groupUnreadCounts = {};
     let notificationsCache = [];
     let onlineUserIds = new Set();
     let selectedGroupMemberIds = new Set();
     let currentFeedFilter = "all";
+    let reelsFeedMode = "foryou";
     let messageSubscription = null;
     let groupMessageSubscription = null;
     let presenceChannel = null;
@@ -1901,6 +2213,19 @@
       renderNotifications();
     });
 
+    document.getElementById("closePubProfileBtn").addEventListener("click", () => {
+      document.getElementById("publicProfileModal").style.display = "none";
+    });
+    document.getElementById("publicProfileModal").addEventListener("click", (e) => {
+      if (e.target.id === "publicProfileModal") {
+        document.getElementById("publicProfileModal").style.display = "none";
+      }
+    });
+
+    document.getElementById("togglePollBuilderBtn").addEventListener("click", () => {
+      document.getElementById("pollBuilderBox").classList.toggle("open");
+    });
+
     document.querySelectorAll(".filter-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
@@ -1908,6 +2233,20 @@
         currentFeedFilter = btn.dataset.filter;
         loadPosts();
       });
+    });
+
+    document.getElementById("reelsForYouBtn").addEventListener("click", () => {
+      reelsFeedMode = "foryou";
+      document.getElementById("reelsForYouBtn").classList.add("active");
+      document.getElementById("reelsFollowingBtn").classList.remove("active");
+      loadReels();
+    });
+
+    document.getElementById("reelsFollowingBtn").addEventListener("click", () => {
+      reelsFeedMode = "following";
+      document.getElementById("reelsFollowingBtn").classList.add("active");
+      document.getElementById("reelsForYouBtn").classList.remove("active");
+      loadReels();
     });
 
     document.getElementById("toggleReelUploaderBtn").addEventListener("click", () => {
@@ -1927,6 +2266,7 @@
     });
 
     document.getElementById("createGroupSubmitBtn").addEventListener("click", createGroupChat);
+    document.getElementById("startCallRoomBtn").addEventListener("click", sendCallRoomInvite);
     document.getElementById("voiceRecordBtn").addEventListener("click", handleVoiceButtonClick);
     document.getElementById("stopVoiceBtn").addEventListener("click", stopVoiceRecordingAndSend);
     document.getElementById("audioFileFallbackInput").addEventListener("change", uploadAudioFileNote);
@@ -1954,6 +2294,21 @@
     document.getElementById("chatSearchInput").addEventListener("input", filterChatsList);
     document.getElementById("avatarFileInput").addEventListener("change", uploadProfileAvatar);
     document.getElementById("saveProfileBtn").addEventListener("click", updateProfile);
+
+    document.getElementById("profileMyPostsTabBtn").addEventListener("click", () => {
+      document.getElementById("profileMyPostsTabBtn").classList.add("active");
+      document.getElementById("profileSavedReelsTabBtn").classList.remove("active");
+      document.getElementById("myPostsFeed").style.display = "block";
+      document.getElementById("mySavedReelsFeed").style.display = "none";
+    });
+
+    document.getElementById("profileSavedReelsTabBtn").addEventListener("click", () => {
+      document.getElementById("profileSavedReelsTabBtn").classList.add("active");
+      document.getElementById("profileMyPostsTabBtn").classList.remove("active");
+      document.getElementById("myPostsFeed").style.display = "none";
+      document.getElementById("mySavedReelsFeed").style.display = "grid";
+      loadSavedReelsOnProfile();
+    });
 
     document.getElementById("nav-home").addEventListener("click", () => switchTab("home"));
     document.getElementById("nav-reels").addEventListener("click", () => switchTab("reels"));
@@ -2027,6 +2382,59 @@
       if (tabName === "profile") loadProfileTab();
     }
 
+    // PUBLIC PROFILE MODAL
+    async function openPublicProfile(userId) {
+      if (!userId) return;
+      if (userId === currentUser.id) {
+        switchTab("profile");
+        return;
+      }
+
+      const modal = document.getElementById("publicProfileModal");
+      modal.style.display = "flex";
+      document.getElementById("pubProfilePosts").innerHTML = `<p class="empty-message">Loading profile...</p>`;
+
+      const [{ data: profile }, { count: followersCnt }, { count: followingCnt }] = await Promise.all([
+        supabaseClient.from("profiles").select("*").eq("id", userId).single(),
+        supabaseClient.from("follows").select("*", { count: "exact", head: true }).eq("following_id", userId),
+        supabaseClient.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", userId)
+      ]);
+
+      const displayName = profile?.full_name || profile?.username || "JChat User";
+      document.getElementById("pubProfileAvatar").src = getAvatarUrl(userId, profile?.avatar_url);
+      document.getElementById("pubProfileName").textContent = displayName;
+      document.getElementById("pubProfileHandle").textContent = "@" + (profile?.username || "user");
+      document.getElementById("pubProfileBio").textContent = profile?.bio || "No bio yet.";
+      document.getElementById("pubFollowersCount").textContent = followersCnt || 0;
+      document.getElementById("pubFollowingCount").textContent = followingCnt || 0;
+
+      const actionsEl = document.getElementById("pubProfileActions");
+      const isFollowing = followingIds.has(userId);
+      actionsEl.innerHTML = `
+        <button id="pubFollowBtn" class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>
+        <button id="pubMsgBtn" class="chat-btn" type="button">Message</button>
+      `;
+
+      document.getElementById("pubFollowBtn").addEventListener("click", async () => {
+        await toggleFollowUser(userId, displayName);
+        openPublicProfile(userId);
+      });
+
+      document.getElementById("pubMsgBtn").addEventListener("click", () => {
+        modal.style.display = "none";
+        switchTab("chats");
+        openChatRoom(profile || { id: userId, full_name: displayName, username: "user" });
+      });
+
+      const { count: postsCnt } = await supabaseClient
+        .from("posts")
+        .select("*", { count: "exact", head: true })
+        .eq("user_id", userId);
+      document.getElementById("pubPostsCount").textContent = postsCnt || 0;
+
+      await loadPosts(userId, "pubProfilePosts");
+    }
+
     // FOLLOW SYSTEM
     async function loadFollowData() {
       const { data: followingRows } = await supabaseClient
@@ -2084,7 +2492,7 @@
       }
     }
 
-    // REELS SYSTEM (TIKTOK SNAP + AUTO-PAUSE + COMMENTS + SAVE)
+    // REELS SYSTEM (TIKTOK SNAP + AUTO-PAUSE + COMMENTS + SAVE + FOLLOWING FILTER)
     function attachReelScrollObserver() {
       if (reelObserver) reelObserver.disconnect();
       const feedEl = document.getElementById("reelsFeed");
@@ -2266,10 +2674,21 @@
       const container = document.getElementById("reelsFeed");
       if (!container) return;
 
-      const { data: reels, error } = await supabaseClient
+      let query = supabaseClient
         .from("reels")
         .select("id, user_id, video_url, caption, created_at, profiles ( full_name, username, avatar_url )")
         .order("created_at", { ascending: false });
+
+      if (reelsFeedMode === "following") {
+        const ids = Array.from(followingIds);
+        if (ids.length === 0) {
+          container.innerHTML = `<p class="empty-message">You aren't following any creators yet. Follow creators to see their reels here!</p>`;
+          return;
+        }
+        query = query.in("user_id", ids);
+      }
+
+      const { data: reels, error } = await query;
 
       if (error) {
         container.innerHTML = `<p class="empty-message">Could not load reels: ${error.message}</p>`;
@@ -2323,8 +2742,8 @@
 
           <div class="reel-bottom-left">
             <div class="reel-creator-row">
-              <img src="${avatarSrc}" alt="Avatar">
-              <span class="reel-creator-name"></span>
+              <img class="clickable-user" src="${avatarSrc}" alt="Avatar">
+              <span class="reel-creator-name clickable-user"></span>
               ${!isOwner ? `<button class="reel-inline-follow ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>` : ""}
             </div>
             ${reel.caption ? `<p class="reel-caption-overlay"></p>` : ""}
@@ -2372,7 +2791,11 @@
           </div>
         `;
 
-        stage.querySelector(".reel-creator-name").textContent = authorName;
+        const creatorNameEl = stage.querySelector(".reel-creator-name");
+        creatorNameEl.textContent = authorName;
+        creatorNameEl.addEventListener("click", () => openPublicProfile(reel.user_id));
+        stage.querySelector(".reel-creator-row img").addEventListener("click", () => openPublicProfile(reel.user_id));
+
         if (reel.caption) stage.querySelector(".reel-caption-overlay").textContent = reel.caption;
 
         const videoEl = stage.querySelector("video");
@@ -2432,6 +2855,50 @@
       });
 
       attachReelScrollObserver();
+    }
+
+    // SAVED REELS ON PROFILE
+    async function loadSavedReelsOnProfile() {
+      const container = document.getElementById("mySavedReelsFeed");
+      if (!container) return;
+      container.innerHTML = `<p class="empty-message" style="grid-column:1/-1;">Loading saved reels...</p>`;
+
+      const { data: savedRows, error } = await supabaseClient
+        .from("saved_reels")
+        .select("reel_id, reels ( id, user_id, video_url, caption, profiles ( full_name, username ) )")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error || !savedRows || savedRows.length === 0) {
+        container.innerHTML = `<p class="empty-message" style="grid-column:1/-1;">No saved reels yet. Tap ☆ Save on any reel to bookmark it here!</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      savedRows.forEach(item => {
+        const reel = item.reels;
+        if (!reel) return;
+        const creator = reel.profiles?.full_name || reel.profiles?.username || "Creator";
+
+        const card = document.createElement("div");
+        card.className = "saved-reel-card";
+        card.innerHTML = `
+          <video src="${reel.video_url}" controls playsinline preload="metadata"></video>
+          <div class="saved-reel-meta">
+            <strong></strong>
+            <p></p>
+            <button class="secondary-pill-btn unsave-card-btn" type="button" style="width:100%;">Remove</button>
+          </div>
+        `;
+        card.querySelector("strong").textContent = creator;
+        card.querySelector("p").textContent = reel.caption || "Short reel";
+        card.querySelector(".unsave-card-btn").addEventListener("click", async () => {
+          await supabaseClient.from("saved_reels").delete().eq("reel_id", reel.id).eq("user_id", currentUser.id);
+          savedReelIds.delete(reel.id);
+          card.remove();
+        });
+        container.appendChild(card);
+      });
     }
 
     // REAL-TIME ONLINE PRESENCE & TYPING INDICATORS
@@ -2721,7 +3188,7 @@
       document.getElementById("storyModal").style.display = "none";
     }
 
-    // POSTS & FEED
+    // POSTS, POLLS & FEED
     function showSelectedFileName() {
       const fileInput = document.getElementById("postImageInput");
       const label = document.getElementById("imageFileName");
@@ -2736,8 +3203,20 @@
       const text = input.value.trim();
       const file = fileInput.files[0];
 
-      if (!text && !file) {
-        alert("Write something or choose a photo first!");
+      const rawPollOptions = [
+        document.getElementById("pollOpt1").value.trim(),
+        document.getElementById("pollOpt2").value.trim(),
+        document.getElementById("pollOpt3").value.trim(),
+        document.getElementById("pollOpt4").value.trim()
+      ].filter(Boolean);
+
+      if (rawPollOptions.length === 1) {
+        alert("Please add at least 2 options for a poll.");
+        return;
+      }
+
+      if (!text && !file && rawPollOptions.length < 2) {
+        alert("Write something, choose a photo, or create a poll first!");
         return;
       }
 
@@ -2762,7 +3241,8 @@
       const { error } = await supabaseClient.from("posts").insert({
         user_id: currentUser.id,
         content: text,
-        image_url: imageUrl
+        image_url: imageUrl,
+        poll_options: rawPollOptions.length >= 2 ? rawPollOptions : null
       });
 
       postBtn.disabled = false;
@@ -2776,7 +3256,34 @@
       input.value = "";
       fileInput.value = "";
       document.getElementById("imageFileName").textContent = "";
+      ["pollOpt1", "pollOpt2", "pollOpt3", "pollOpt4"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("pollBuilderBox").classList.remove("open");
       loadPosts();
+    }
+
+    async function voteOnPoll(postId, optionIndex, targetElementId) {
+      if (!currentUser) return;
+      const { error } = await supabaseClient
+        .from("poll_votes")
+        .upsert(
+          { post_id: postId, user_id: currentUser.id, option_index: optionIndex },
+          { onConflict: "post_id,user_id" }
+        );
+
+      if (error) {
+        alert("Could not vote: " + error.message);
+        return;
+      }
+
+      if (targetElementId === "pubProfilePosts") {
+        // Reload public profile posts cleanly
+        const { data: postRow } = await supabaseClient.from("posts").select("user_id").eq("id", postId).single();
+        if (postRow) loadPosts(postRow.user_id, "pubProfilePosts");
+      } else if (targetElementId === "myPostsFeed") {
+        loadPosts(currentUser.id, "myPostsFeed");
+      } else {
+        loadPosts();
+      }
     }
 
     async function deletePost(postId) {
@@ -2797,10 +3304,11 @@
       let query = supabaseClient
         .from("posts")
         .select(`
-          id, content, image_url, created_at, user_id,
+          id, content, image_url, poll_options, created_at, user_id,
           profiles ( full_name, username, avatar_url ),
           likes ( user_id ),
-          comments ( id, content, created_at, profiles ( full_name, username ) )
+          comments ( id, content, created_at, profiles ( full_name, username ) ),
+          poll_votes ( user_id, option_index )
         `)
         .order("created_at", { ascending: false });
 
@@ -2836,6 +3344,8 @@
         const timeString = new Date(post.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const likesList = post.likes || [];
         const commentsList = post.comments || [];
+        const pollOptions = Array.isArray(post.poll_options) ? post.poll_options : [];
+        const pollVotes = post.poll_votes || [];
         const isLikedByMe = likesList.some(l => l.user_id === currentUser.id);
         const isOwner = post.user_id === currentUser.id;
         const isFollowing = followingIds.has(post.user_id);
@@ -2845,9 +3355,9 @@
         article.innerHTML = `
           <div class="post-header">
             <div class="post-header-left">
-              <img src="${avatarSrc}" alt="Avatar">
+              <img class="clickable-user" src="${avatarSrc}" alt="Avatar">
               <div>
-                <strong class="author-name"></strong>
+                <strong class="author-name clickable-user"></strong>
                 <small>${timeString}</small>
               </div>
             </div>
@@ -2857,6 +3367,7 @@
             </div>
           </div>
           ${post.content ? `<p class="post-text"></p>` : ""}
+          ${pollOptions.length >= 2 ? `<div class="post-poll-box"></div>` : ""}
           ${post.image_url ? `<img class="post-image" src="${post.image_url}" alt="Post photo">` : ""}
           <div class="post-actions">
             <button class="like-btn ${isLikedByMe ? 'liked' : ''}" type="button">
@@ -2867,17 +3378,49 @@
             </button>
             <button class="share-post-btn" type="button">↗ Share</button>
           </div>
-          <div id="comments-${post.id}" class="comments-box">
-            <div id="comments-list-${post.id}"></div>
+          <div id="comments-${targetElementId}-${post.id}" class="comments-box">
+            <div id="comments-list-${targetElementId}-${post.id}"></div>
             <div class="comment-form">
-              <input id="comment-input-${post.id}" type="text" placeholder="Write a comment...">
+              <input id="comment-input-${targetElementId}-${post.id}" type="text" placeholder="Write a comment...">
               <button class="comment-send-btn" type="button">Send</button>
             </div>
           </div>
         `;
 
-        article.querySelector(".author-name").textContent = authorName;
+        const authorEl = article.querySelector(".author-name");
+        authorEl.textContent = authorName;
+        authorEl.addEventListener("click", () => openPublicProfile(post.user_id));
+        article.querySelector(".post-header-left img").addEventListener("click", () => openPublicProfile(post.user_id));
+
         if (post.content) article.querySelector(".post-text").textContent = post.content;
+
+        if (pollOptions.length >= 2) {
+          const pollBox = article.querySelector(".post-poll-box");
+          const totalVotes = pollVotes.length;
+          const myVote = pollVotes.find(v => v.user_id === currentUser.id);
+
+          pollOptions.forEach((optText, idx) => {
+            const optCount = pollVotes.filter(v => v.option_index === idx).length;
+            const pct = totalVotes > 0 ? Math.round((optCount / totalVotes) * 100) : 0;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `poll-option-btn ${myVote?.option_index === idx ? "voted" : ""}`;
+            btn.innerHTML = `
+              <div class="poll-bar-fill" style="width:${pct}%"></div>
+              <span class="poll-option-text"></span>
+              <span class="poll-option-pct">${pct}%</span>
+            `;
+            btn.querySelector(".poll-option-text").textContent = optText;
+            btn.addEventListener("click", () => voteOnPoll(post.id, idx, targetElementId));
+            pollBox.appendChild(btn);
+          });
+
+          const totalNote = document.createElement("span");
+          totalNote.className = "poll-total-votes";
+          totalNote.textContent = `${totalVotes} vote${totalVotes === 1 ? "" : "s"}`;
+          pollBox.appendChild(totalNote);
+        }
 
         const followBtn = article.querySelector(".follow-btn");
         if (followBtn) followBtn.addEventListener("click", () => toggleFollowUser(post.user_id, authorName));
@@ -2886,11 +3429,14 @@
         if (deleteBtn) deleteBtn.addEventListener("click", () => deletePost(post.id));
 
         article.querySelector(".like-btn").addEventListener("click", () => toggleLike(post.id, isLikedByMe, authorName));
-        article.querySelector(".comment-toggle-btn").addEventListener("click", () => toggleCommentsBox(post.id));
+        article.querySelector(".comment-toggle-btn").addEventListener("click", () => {
+          const box = document.getElementById(`comments-${targetElementId}-${post.id}`);
+          box.style.display = box.style.display === "block" ? "none" : "block";
+        });
         article.querySelector(".share-post-btn").addEventListener("click", sharePost);
-        article.querySelector(".comment-send-btn").addEventListener("click", () => addComment(post.id));
+        article.querySelector(".comment-send-btn").addEventListener("click", () => addComment(post.id, targetElementId));
 
-        const commentsContainer = article.querySelector(`#comments-list-${post.id}`);
+        const commentsContainer = article.querySelector(`#comments-list-${targetElementId}-${post.id}`);
         commentsList.forEach(c => {
           const cDiv = document.createElement("div");
           cDiv.className = "comment-item";
@@ -2915,13 +3461,8 @@
       loadPosts();
     }
 
-    function toggleCommentsBox(postId) {
-      const box = document.getElementById(`comments-${postId}`);
-      box.style.display = box.style.display === "block" ? "none" : "block";
-    }
-
-    async function addComment(postId) {
-      const input = document.getElementById(`comment-input-${postId}`);
+    async function addComment(postId, targetElementId = "feed") {
+      const input = document.getElementById(`comment-input-${targetElementId}-${postId}`);
       const content = input.value.trim();
       if (!content) return;
 
@@ -2968,6 +3509,9 @@
       document.getElementById("profilePostsCount").textContent = count || 0;
 
       loadPosts(currentUser.id, "myPostsFeed");
+      if (document.getElementById("mySavedReelsFeed").style.display === "grid") {
+        loadSavedReelsOnProfile();
+      }
     }
 
     async function uploadProfileAvatar() {
@@ -3026,7 +3570,7 @@
       loadProfileTab();
     }
 
-    // CHATS, GROUPS, PHOTOS, REACTIONS & VOICE NOTES
+    // CHATS, GROUPS, CALL ROOMS, READ RECEIPTS, PHOTOS & VOICE NOTES
     async function loadAllUsers() {
       const { data: users } = await supabaseClient.from("profiles").select("*").neq("id", currentUser.id);
       allUsersCache = users || [];
@@ -3109,6 +3653,7 @@
 
       container.innerHTML = "";
       filtered.forEach(group => {
+        const gUnread = groupUnreadCounts[group.id] || 0;
         const div = document.createElement("div");
         div.className = "user-list-item";
         div.innerHTML = `
@@ -3121,7 +3666,10 @@
               <small style="display:block; color:#aaa;">Group Chat</small>
             </div>
           </div>
-          <button class="chat-btn" type="button">Open</button>
+          <div class="chat-row-right">
+            ${gUnread > 0 ? `<span class="unread-badge">${gUnread}</span>` : ""}
+            <button class="chat-btn" type="button">Open</button>
+          </div>
         `;
         div.querySelector(".g-name").textContent = group.name;
         div.querySelector(".chat-btn").addEventListener("click", () => openGroupRoom(group));
@@ -3149,6 +3697,7 @@
       if (!msg) return null;
       if (msg.audio_url) return "🎤 Voice note";
       if (msg.image_url) return "📷 Photo";
+      if (msg.content && msg.content.startsWith("CALL_ROOM::")) return "📹 Live Call Invite";
       return msg.content;
     }
 
@@ -3210,12 +3759,12 @@
       div.className = "user-list-item";
       div.innerHTML = `
         <div class="user-info">
-          <div class="avatar-wrap">
+          <div class="avatar-wrap clickable-user">
             <img src="${getAvatarUrl(user.id, user.avatar_url)}" alt="User">
             <span class="online-dot ${isOnline ? "active" : ""}"></span>
           </div>
           <div>
-            <strong class="u-name"></strong>
+            <strong class="u-name clickable-user"></strong>
             <small style="display:block; color:#aaa;" class="u-handle"></small>
             ${previewText ? `<span class="chat-preview-text"></span>` : ""}
           </div>
@@ -3228,7 +3777,11 @@
         </div>
       `;
 
-      div.querySelector(".u-name").textContent = displayName;
+      div.querySelector(".avatar-wrap").addEventListener("click", () => openPublicProfile(user.id));
+      const nameEl = div.querySelector(".u-name");
+      nameEl.textContent = displayName;
+      nameEl.addEventListener("click", () => openPublicProfile(user.id));
+
       div.querySelector(".u-handle").textContent = isOnline
         ? "Online"
         : "@" + (user.username || "user");
@@ -3271,8 +3824,27 @@
     function updateChatsNavBadge() {
       const navBtn = document.getElementById("nav-chats");
       if (!navBtn) return;
-      const totalUnread = Object.values(unreadCounts).reduce((sum, n) => sum + n, 0);
+      const dmUnread = Object.values(unreadCounts).reduce((sum, n) => sum + n, 0);
+      const grpUnread = Object.values(groupUnreadCounts).reduce((sum, n) => sum + n, 0);
+      const totalUnread = dmUnread + grpUnread;
       navBtn.innerHTML = `<span>✉</span>Chats${totalUnread > 0 ? `<span class="nav-unread-dot">${totalUnread}</span>` : ""}`;
+    }
+
+    async function markPartnerMessagesAsRead(partnerId) {
+      if (!currentUser || !partnerId) return;
+      await supabaseClient
+        .from("messages")
+        .update({ is_read: true })
+        .eq("sender_id", partnerId)
+        .eq("receiver_id", currentUser.id)
+        .eq("is_read", false);
+    }
+
+    async function sendCallRoomInvite() {
+      if (!activeChatPartner && !activeGroup) return;
+      const roomId = `JChat-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      const roomUrl = `https://meet.jit.si/${roomId}`;
+      await sendDirectMessage({ customText: `CALL_ROOM::${roomUrl}` });
     }
 
     async function openChatRoom(partner) {
@@ -3288,12 +3860,16 @@
       document.getElementById("chatPartnerAvatar").src = getAvatarUrl(partner.id, partner.avatar_url);
       updateActiveChatOnlineStatus();
 
+      await markPartnerMessagesAsRead(partner.id);
       await loadConversation();
     }
 
     async function openGroupRoom(group) {
       activeGroup = group;
       activeChatPartner = null;
+      groupUnreadCounts[group.id] = 0;
+      updateChatsNavBadge();
+      renderGroupsList();
 
       document.getElementById("userListSection").style.display = "none";
       document.getElementById("chatRoom").style.display = "block";
@@ -3328,7 +3904,7 @@
       box.innerHTML = "";
 
       if (!messages || messages.length === 0) {
-        box.innerHTML = `<p class="empty-message">No messages yet. Say hello, send a photo, or record a voice note!</p>`;
+        box.innerHTML = `<p class="empty-message">No messages yet. Say hello, send a photo, start a call, or record a voice note!</p>`;
         return;
       }
 
@@ -3399,6 +3975,15 @@
         audio.preload = "metadata";
         audio.src = msg.audio_url;
         bubble.appendChild(audio);
+      } else if (msg.content && msg.content.startsWith("CALL_ROOM::")) {
+        const url = msg.content.replace("CALL_ROOM::", "").trim();
+        const card = document.createElement("div");
+        card.className = "call-invite-card";
+        card.innerHTML = `
+          <div><strong>📹 Live Video / Voice Call</strong></div>
+          <a href="${url}" target="_blank" rel="noopener noreferrer">Join Call Room</a>
+        `;
+        bubble.appendChild(card);
       } else if (msg.content && !msg.image_url) {
         bubble.appendChild(document.createTextNode(msg.content));
       }
@@ -3434,6 +4019,14 @@
       const timeEl = document.createElement("small");
       timeEl.textContent = timeLabel;
       footer.appendChild(timeEl);
+
+      if (isMine && !activeGroup) {
+        const seenEl = document.createElement("small");
+        seenEl.className = msg.is_read ? "seen-tag" : "";
+        seenEl.textContent = msg.is_read ? "✓✓ Seen" : "✓ Sent";
+        footer.appendChild(seenEl);
+      }
+
       bubble.appendChild(footer);
 
       box.appendChild(bubble);
@@ -3505,7 +4098,7 @@
       await sendDirectMessage({ imageUrl: urlData.publicUrl });
     }
 
-    async function sendDirectMessage({ audioUrl = null, imageUrl = null } = {}) {
+    async function sendDirectMessage({ audioUrl = null, imageUrl = null, customText = null } = {}) {
       if (!activeChatPartner && !activeGroup) return;
 
       if (audioUrl) {
@@ -3585,9 +4178,9 @@
       }
 
       const input = document.getElementById("chatMessageInput");
-      const content = input.value.trim();
+      const content = customText !== null ? customText : input.value.trim();
       if (!content) return;
-      input.value = "";
+      if (customText === null) input.value = "";
 
       if (activeGroup) {
         const { data, error } = await supabaseClient
@@ -3737,7 +4330,7 @@
 
       messageSubscription = supabaseClient
         .channel("public:messages")
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, async payload => {
           const msg = payload.new;
           const involvesMe = msg.sender_id === currentUser.id || msg.receiver_id === currentUser.id;
           if (!involvesMe) return;
@@ -3754,12 +4347,15 @@
 
           if (isCurrentChat) {
             appendMessageBubble(msg);
+            if (msg.receiver_id === currentUser.id) {
+              await markPartnerMessagesAsRead(activeChatPartner.id);
+            }
           } else if (msg.receiver_id === currentUser.id) {
             unreadCounts[msg.sender_id] = (unreadCounts[msg.sender_id] || 0) + 1;
             updateChatsNavBadge();
             const sender = allUsersCache.find(u => u.id === msg.sender_id);
             const senderName = sender?.full_name || sender?.username || "JChat User";
-            const msgBody = msg.audio_url ? "🎤 Voice note" : (msg.image_url ? "📷 Photo" : msg.content);
+            const msgBody = getMessagePreviewLabel(msg);
             const avatar = sender ? getAvatarUrl(sender.id, sender.avatar_url) : "./icon.png";
 
             addNotification(`New message from ${senderName}`);
@@ -3767,6 +4363,17 @@
           }
 
           renderChatsTabLists();
+        })
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "messages" }, payload => {
+          const updated = payload.new;
+          if (updated && updated.sender_id === currentUser.id && updated.is_read) {
+            const bubble = document.querySelector(`.msg-bubble[data-msg-id="${updated.id}"]`);
+            const meta = bubble?.querySelector(".msg-footer-meta small:last-child");
+            if (meta) {
+              meta.className = "seen-tag";
+              meta.textContent = "✓✓ Seen";
+            }
+          }
         })
         .subscribe();
 
@@ -3784,9 +4391,13 @@
               : null;
             appendMessageBubble(msg, label);
           } else if (msg.sender_id !== currentUser.id) {
+            groupUnreadCounts[group.id] = (groupUnreadCounts[group.id] || 0) + 1;
+            updateChatsNavBadge();
+            renderGroupsList();
+
             const sender = allUsersCache.find(u => u.id === msg.sender_id);
             const senderName = sender?.full_name || sender?.username || "Member";
-            const msgBody = msg.audio_url ? "🎤 Voice note" : (msg.image_url ? "📷 Photo" : msg.content);
+            const msgBody = getMessagePreviewLabel(msg);
 
             addNotification(`New message in group "${group.name}"`);
             triggerSystemNotification(`${group.name} (~ ${senderName})`, msgBody, "./icon.png");
