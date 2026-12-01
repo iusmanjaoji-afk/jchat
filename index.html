@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -627,18 +627,37 @@
       font-weight: bold;
     }
 
-    /* REELS TAB */
+    /* SHORT-VIDEO REELS FEED (TIKTOK / REELS STYLE) */
+    .reels-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px 6px;
+      gap: 8px;
+    }
+
+    .reels-top-bar h3 {
+      font-size: 18px;
+      color: #fff;
+      font-weight: 800;
+    }
+
     .reel-upload-box {
+      display: none;
       background: #181920;
       border: 1px solid #242632;
-      margin: 14px 10px;
+      margin: 10px;
       padding: 16px;
       border-radius: 16px;
     }
 
-    .reel-upload-box h3 {
+    .reel-upload-box.open {
+      display: block;
+    }
+
+    .reel-upload-box h4 {
       color: #8289ff;
-      font-size: 16px;
+      font-size: 15px;
       margin-bottom: 10px;
     }
 
@@ -654,19 +673,138 @@
       font-size: 14px;
     }
 
-    .reel-card {
-      background: #181920;
-      border: 1px solid #242632;
-      margin: 14px 10px;
-      border-radius: 16px;
+    .reel-stage {
+      position: relative;
+      background: #050608;
+      margin: 12px 10px 18px;
+      border-radius: 20px;
       overflow: hidden;
+      border: 1px solid #222533;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .reel-video {
+    .reel-stage video {
       width: 100%;
-      max-height: 460px;
-      background: #07080b;
+      max-height: 72vh;
+      min-height: 520px;
+      object-fit: cover;
       display: block;
+      background: #050608;
+    }
+
+    .reel-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.82) 0%,
+        rgba(0, 0, 0, 0.15) 45%,
+        rgba(0, 0, 0, 0.35) 100%
+      );
+      pointer-events: none;
+    }
+
+    .reel-bottom-left {
+      position: absolute;
+      left: 14px;
+      right: 76px;
+      bottom: 16px;
+      z-index: 3;
+    }
+
+    .reel-creator-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reel-creator-row img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      object-fit: cover;
+    }
+
+    .reel-creator-name {
+      font-weight: 700;
+      font-size: 15px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .reel-inline-follow {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .reel-inline-follow.following {
+      background: rgba(94, 234, 212, 0.25);
+      border-color: #5eead4;
+      color: #5eead4;
+    }
+
+    .reel-caption-overlay {
+      font-size: 14px;
+      line-height: 1.38;
+      color: #f4f5fa;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      white-space: pre-wrap;
+    }
+
+    .reel-right-rail {
+      position: absolute;
+      right: 12px;
+      bottom: 18px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rail-btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rail-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(24, 25, 32, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .rail-circle-btn.liked {
+      color: #ff4d6d;
+      background: rgba(255, 77, 109, 0.2);
+    }
+
+    .rail-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
 
     /* CHATS, GROUPS, FOLLOW BUTTONS & ONLINE STATUS */
@@ -1341,8 +1479,13 @@
 
     <!-- 2. REELS TAB -->
     <div id="reelsTab" class="tab-view">
-      <section class="reel-upload-box">
-        <h3>Create a Reel</h3>
+      <div class="reels-top-bar">
+        <h3>Reels</h3>
+        <button id="toggleReelUploaderBtn" class="secondary-pill-btn" type="button">+ Upload Reel</button>
+      </div>
+
+      <section id="reelUploadBox" class="reel-upload-box">
+        <h4>Create a Short Reel</h4>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
             <label for="reelVideoInput" class="image-upload-label">🎬 Choose Video</label>
@@ -1351,7 +1494,7 @@
           </div>
           <button id="uploadReelBtn" type="button">Publish Reel</button>
         </div>
-        <input id="reelCaptionInput" type="text" placeholder="Write a caption for your reel...">
+        <input id="reelCaptionInput" type="text" placeholder="Write a caption or #hashtags...">
       </section>
 
       <div id="reelsFeed">
@@ -1516,6 +1659,7 @@
     let groupsCache = [];
     let allMessagesCache = [];
     let storiesCache = [];
+    let likedReelIds = new Set();
     let followingIds = new Set();
     let followerCount = 0;
     let unreadCounts = {};
@@ -1708,6 +1852,10 @@
       });
     });
 
+    document.getElementById("toggleReelUploaderBtn").addEventListener("click", () => {
+      document.getElementById("reelUploadBox").classList.toggle("open");
+    });
+
     document.getElementById("reelVideoInput").addEventListener("change", (e) => {
       const label = document.getElementById("reelFileName");
       label.textContent = e.target.files.length > 0 ? e.target.files[0].name : "";
@@ -1863,13 +2011,14 @@
 
       renderChatsTabLists();
       renderUsersList(allUsersCache, "exploreUsersList");
+      if (document.getElementById("reelsTab").classList.contains("active")) loadReels();
       if (currentFeedFilter === "following") loadPosts();
       if (document.getElementById("profileTab").classList.contains("active")) {
         loadProfileTab();
       }
     }
 
-    // REELS SYSTEM
+    // REELS SYSTEM (VERTICAL FEED + RIGHT ACTION RAIL + UPLOADER)
     async function uploadReel() {
       const fileInput = document.getElementById("reelVideoInput");
       const captionInput = document.getElementById("reelCaptionInput");
@@ -1928,6 +2077,7 @@
         fileInput.value = "";
         captionInput.value = "";
         document.getElementById("reelFileName").textContent = "";
+        document.getElementById("reelUploadBox").classList.remove("open");
         addNotification("Published a new Reel!");
         await loadReels();
       } catch (err) {
@@ -1948,6 +2098,24 @@
       if (!error) loadReels();
     }
 
+    async function toggleReelLike(reelId, countEl, btnEl) {
+      if (!currentUser) return;
+      const isLiked = likedReelIds.has(reelId);
+      let currentCount = parseInt(countEl.textContent, 10) || 0;
+
+      if (isLiked) {
+        likedReelIds.delete(reelId);
+        btnEl.classList.remove("liked");
+        countEl.textContent = Math.max(0, currentCount - 1);
+        await supabaseClient.from("reel_likes").delete().eq("reel_id", reelId).eq("user_id", currentUser.id);
+      } else {
+        likedReelIds.add(reelId);
+        btnEl.classList.add("liked");
+        countEl.textContent = currentCount + 1;
+        await supabaseClient.from("reel_likes").insert({ reel_id: reelId, user_id: currentUser.id });
+      }
+    }
+
     async function loadReels() {
       const container = document.getElementById("reelsFeed");
       if (!container) return;
@@ -1963,52 +2131,81 @@
       }
 
       if (!reels || reels.length === 0) {
-        container.innerHTML = `<p class="empty-message">No reels yet. Upload the first short video above!</p>`;
+        container.innerHTML = `<p class="empty-message">No reels yet. Tap "+ Upload Reel" above to post the first one!</p>`;
         return;
       }
+
+      const reelIds = reels.map(r => r.id);
+      const { data: likesRows } = await supabaseClient
+        .from("reel_likes")
+        .select("reel_id, user_id")
+        .in("reel_id", reelIds);
+
+      const likeCountMap = {};
+      likedReelIds = new Set();
+      (likesRows || []).forEach(row => {
+        likeCountMap[row.reel_id] = (likeCountMap[row.reel_id] || 0) + 1;
+        if (row.user_id === currentUser.id) likedReelIds.add(row.reel_id);
+      });
 
       container.innerHTML = "";
       reels.forEach(reel => {
         const authorName = reel.profiles?.full_name || reel.profiles?.username || "JChat Creator";
         const avatarSrc = getAvatarUrl(reel.user_id, reel.profiles?.avatar_url);
-        const timeStr = new Date(reel.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const isOwner = reel.user_id === currentUser.id;
         const isFollowing = followingIds.has(reel.user_id);
+        const isLiked = likedReelIds.has(reel.id);
+        const likeCount = likeCountMap[reel.id] || 0;
 
-        const card = document.createElement("article");
-        card.className = "reel-card";
-        card.innerHTML = `
-          <div class="post-header">
-            <div class="post-header-left">
+        const stage = document.createElement("article");
+        stage.className = "reel-stage";
+        stage.innerHTML = `
+          <video src="${reel.video_url}" controls loop playsinline preload="metadata"></video>
+          <div class="reel-gradient-overlay"></div>
+
+          <div class="reel-bottom-left">
+            <div class="reel-creator-row">
               <img src="${avatarSrc}" alt="Avatar">
-              <div>
-                <strong class="r-author"></strong>
-                <small>${timeStr}</small>
-              </div>
+              <span class="reel-creator-name"></span>
+              ${!isOwner ? `<button class="reel-inline-follow ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>` : ""}
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              ${!isOwner ? `<button class="follow-btn ${isFollowing ? "following" : ""}" type="button">${isFollowing ? "Following" : "+ Follow"}</button>` : ""}
-              ${isOwner ? `<button class="delete-post-btn" type="button">🗑</button>` : ""}
-            </div>
+            ${reel.caption ? `<p class="reel-caption-overlay"></p>` : ""}
           </div>
-          <video class="reel-video" src="${reel.video_url}" controls playsinline preload="metadata"></video>
-          ${reel.caption ? `<p class="post-text" style="padding-top:12px;"></p>` : ""}
+
+          <div class="reel-right-rail">
+            <div class="rail-btn-group">
+              <button class="rail-circle-btn reel-like-btn ${isLiked ? "liked" : ""}" type="button" title="Like">♥</button>
+              <span class="rail-count reel-like-count">${likeCount}</span>
+            </div>
+            <div class="rail-btn-group">
+              <button class="rail-circle-btn reel-share-btn" type="button" title="Share">↗</button>
+              <span class="rail-count">Share</span>
+            </div>
+            ${isOwner ? `
+              <div class="rail-btn-group">
+                <button class="rail-circle-btn reel-del-btn" type="button" title="Delete">🗑</button>
+                <span class="rail-count">Delete</span>
+              </div>
+            ` : ""}
+          </div>
         `;
 
-        card.querySelector(".r-author").textContent = authorName;
-        if (reel.caption) card.querySelector(".post-text").textContent = reel.caption;
+        stage.querySelector(".reel-creator-name").textContent = authorName;
+        if (reel.caption) stage.querySelector(".reel-caption-overlay").textContent = reel.caption;
 
-        const followBtn = card.querySelector(".follow-btn");
-        if (followBtn) {
-          followBtn.addEventListener("click", () => toggleFollowUser(reel.user_id, authorName));
-        }
+        const followBtn = stage.querySelector(".reel-inline-follow");
+        if (followBtn) followBtn.addEventListener("click", () => toggleFollowUser(reel.user_id, authorName));
 
-        const delBtn = card.querySelector(".delete-post-btn");
-        if (delBtn) {
-          delBtn.addEventListener("click", () => deleteReel(reel.id));
-        }
+        const likeBtn = stage.querySelector(".reel-like-btn");
+        const likeCountEl = stage.querySelector(".reel-like-count");
+        likeBtn.addEventListener("click", () => toggleReelLike(reel.id, likeCountEl, likeBtn));
 
-        container.appendChild(card);
+        stage.querySelector(".reel-share-btn").addEventListener("click", sharePost);
+
+        const delBtn = stage.querySelector(".reel-del-btn");
+        if (delBtn) delBtn.addEventListener("click", () => deleteReel(reel.id));
+
+        container.appendChild(stage);
       });
     }
 
@@ -2519,7 +2716,7 @@
 
     function sharePost() {
       if (navigator.share) {
-        navigator.share({ title: "JChat", text: "Check out this post on JChat!" });
+        navigator.share({ title: "JChat", text: "Check this out on JChat!" });
       } else {
         alert("Link copied to clipboard!");
       }
