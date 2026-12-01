@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -2912,7 +2912,7 @@
       const { data, error } = await supabaseClient
         .from("reel_comments")
         .insert({ reel_id: reelId, user_id: currentUser.id, content })
-        .select("id, content, profiles ( full_name, username )")
+        .select("id, content, profiles:user_id ( full_name, username )")
         .single();
 
       if (error) {
@@ -2943,7 +2943,7 @@
 
       let query = supabaseClient
         .from("reels")
-        .select("id, user_id, video_url, caption, created_at, profiles ( full_name, username, avatar_url )")
+        .select("id, user_id, video_url, caption, created_at, profiles:user_id ( full_name, username, avatar_url )")
         .order("created_at", { ascending: false });
 
       if (reelsFeedMode === "following") {
@@ -2972,7 +2972,7 @@
       const [{ data: likesRows }, { data: savedRows }, { data: commentsRows }] = await Promise.all([
         supabaseClient.from("reel_likes").select("reel_id, user_id").in("reel_id", reelIds),
         supabaseClient.from("saved_reels").select("reel_id").in("reel_id", reelIds).eq("user_id", currentUser.id),
-        supabaseClient.from("reel_comments").select("id, reel_id, content, created_at, profiles ( full_name, username )").in("reel_id", reelIds).order("created_at", { ascending: true })
+        supabaseClient.from("reel_comments").select("id, reel_id, content, created_at, profiles:user_id ( full_name, username )").in("reel_id", reelIds).order("created_at", { ascending: true })
       ]);
 
       const likeCountMap = {};
@@ -3132,7 +3132,7 @@
 
       const { data: savedRows, error } = await supabaseClient
         .from("saved_reels")
-        .select("reel_id, reels ( id, user_id, video_url, caption, profiles ( full_name, username ) )")
+        .select("reel_id, reels ( id, user_id, video_url, caption, profiles:user_id ( full_name, username ) )")
         .eq("user_id", currentUser.id)
         .order("created_at", { ascending: false });
 
@@ -3398,11 +3398,18 @@
       const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const { data: stories } = await supabaseClient
         .from("stories")
-        .select(`id, user_id, image_url, caption, created_at, profiles ( full_name, username, avatar_url )`)
+        .select(`id, user_id, image_url, caption, created_at, profiles:user_id ( full_name, username, avatar_url )`)
         .gte("created_at", twentyFourHoursAgo)
         .order("created_at", { ascending: false });
 
-      storiesCache = stories || [];
+      const rawStories = stories || [];
+      const seenUsers = new Set();
+      storiesCache = rawStories.filter(story => {
+        if (seenUsers.has(story.user_id)) return false;
+        seenUsers.add(story.user_id);
+        return true;
+      });
+
       const bar = document.getElementById("storiesBar");
       const myAvatar = getAvatarUrl(currentUser.id, currentProfile?.avatar_url);
 
@@ -3676,9 +3683,9 @@
         .from("posts")
         .select(`
           id, content, image_url, poll_options, reposted_from, created_at, user_id,
-          profiles ( full_name, username, avatar_url ),
+          profiles:user_id ( full_name, username, avatar_url ),
           likes ( user_id ),
-          comments ( id, content, created_at, profiles ( full_name, username ) ),
+          comments ( id, content, created_at, profiles:user_id ( full_name, username ) ),
           poll_votes ( user_id, option_index )
         `)
         .order("created_at", { ascending: false });
@@ -4396,7 +4403,7 @@
 
       const { data: messages } = await supabaseClient
         .from("group_messages")
-        .select("*, profiles ( full_name, username )")
+        .select("*, profiles:sender_id ( full_name, username )")
         .eq("group_id", activeGroup.id)
         .order("created_at", { ascending: true });
 
